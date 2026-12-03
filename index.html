@@ -4,100 +4,344 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Website Copy Generator</title>
+<meta name="description" content="Create professional website copy and AI prompts for local businesses.">
+<title>CopyCraft AI | Website Copy Generator</title>
 
 <style>
+:root {
+    --primary: #6250b5;
+    --primary-dark: #49388f;
+    --light: #f5f3ff;
+    --text: #25233a;
+    --muted: #77758a;
+    --border: #e7e4f0;
+    --white: #ffffff;
+    --green: #18865b;
+}
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f5f3ff;
-    color: #292344;
+    font-family: Inter, Arial, sans-serif;
+    background: #f7f7fb;
+    color: var(--text);
+    line-height: 1.6;
 }
 
 header {
-    background: linear-gradient(135deg, #5945a5, #9274d8);
+    background: linear-gradient(120deg, #49388f, #7662cc);
     color: white;
+    padding: 24px 7%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #d8ceff;
+}
+
+.nav-label {
+    font-size: 13px;
+    color: #eeeaff;
+    border: 1px solid #b9aaff;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.hero {
+    max-width: 850px;
+    margin: 55px auto 30px;
     text-align: center;
-    padding: 35px 15px;
 }
 
-header h1 {
-    margin-bottom: 10px;
+.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.2;
+    margin-bottom: 15px;
 }
 
-header p {
-    margin: 0;
+.hero p {
+    color: #e9e4ff;
+    font-size: 16px;
 }
 
-.container {
-    max-width: 750px;
-    margin: 30px auto;
+main {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.card {
+    background: var(--white);
     padding: 25px;
-    background: white;
+    border: 1px solid var(--border);
     border-radius: 14px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 20px rgba(44, 35, 90, 0.04);
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
 }
 
 label {
     display: block;
-    margin-top: 18px;
-    margin-bottom: 7px;
-    font-weight: bold;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 15px 0 6px;
 }
 
 input, select, textarea {
     width: 100%;
+    border: 1px solid var(--border);
     padding: 12px;
-    border: 1px solid #d5cdeb;
-    border-radius: 7px;
-    font-size: 15px;
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(98, 80, 181, 0.10);
 }
 
 textarea {
-    min-height: 100px;
+    min-height: 85px;
     resize: vertical;
 }
 
 button {
-    margin-top: 20px;
-    padding: 13px 20px;
-    border: none;
-    border-radius: 7px;
-    background: #6950b5;
-    color: white;
-    font-size: 15px;
     cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    transition: 0.2s;
 }
 
 button:hover {
-    background: #49358e;
+    opacity: 0.88;
+    transform: translateY(-1px);
 }
 
-.copy-btn {
-    background: #25865c;
+.primary {
+    background: var(--primary);
+    color: white;
 }
 
-.output {
-    margin-top: 25px;
+.secondary {
+    background: #eeebfa;
+    color: var(--primary-dark);
+}
+
+.success {
+    background: var(--green);
+    color: white;
+}
+
+.danger {
+    background: #fff0f0;
+    color: #bd4040;
+}
+
+.full {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+}
+
+.sample-btn {
+    width: 100%;
+    margin: 15px 0 4px;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.output-card {
+    min-height: 500px;
+}
+
+.status {
+    color: var(--green);
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+.empty-state {
+    background: var(--light);
+    border: 1px dashed #cfc5f0;
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.empty-state .symbol {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+.tab {
+    background: #f0eef6;
+    color: #55516c;
+}
+
+.tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.result-section {
+    background: #faf9ff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
     padding: 18px;
-    background: #f5f1ff;
-    border-radius: 9px;
+    margin-top: 12px;
 }
 
-#result {
+.result-section h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+}
+
+.result-text {
     white-space: pre-wrap;
-    line-height: 1.6;
     overflow-wrap: anywhere;
+    font-size: 14px;
+    color: #464359;
+    line-height: 1.8;
+}
+
+.result-section button {
+    margin-top: 14px;
+}
+
+.feature-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.feature {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+}
+
+.feature strong {
+    display: block;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 12px;
 }
 
 footer {
+    background: #27213e;
+    color: #ddd7f6;
+    padding: 28px 15px;
     text-align: center;
-    padding: 25px;
-    color: #655d78;
+    font-size: 13px;
+    margin-top: 45px;
+}
+
+footer p {
+    margin: 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        margin-top: 38px;
+    }
+
+    .feature-strip {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .navbar {
+        align-items: flex-start;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-label {
+        font-size: 11px;
+    }
 }
 </style>
 </head>
@@ -105,149 +349,539 @@ footer {
 <body>
 
 <header>
-    <h1>AI Website Copy Generator</h1>
-    <p>Create professional website content prompts for local businesses</p>
+    <nav class="navbar">
+        <div class="logo">CopyCraft <span>AI.</span></div>
+        <div class="nav-label">Prompt Engineering Project</div>
+    </nav>
+
+    <section class="hero">
+        <h1>AI Website Copy Generator</h1>
+        <p>Create professional, engaging and customer-focused website content for local businesses.</p>
+    </section>
 </header>
 
-<div class="container">
+<main>
+
+<div class="layout">
+
+<!-- BUSINESS INPUT FORM -->
+<section class="card">
 
     <h2>Business Information</h2>
-    <p>Enter your business details to generate a customized AI prompt.</p>
+    <p class="subtitle">Enter your details to create customized website content.</p>
 
-    <label for="business">Business Name</label>
-    <input id="business" type="text"
-           placeholder="e.g. Glow & Grace Beauty Studio">
+    <button type="button" class="secondary sample-btn" onclick="loadSample()">
+        ✨ Load Sample Business
+    </button>
 
-    <label for="category">Business Category</label>
-    <select id="category">
-        <option value="Beauty Salon">Beauty Salon</option>
-        <option value="Cafe">Cafe</option>
-        <option value="Clinic">Clinic</option>
-        <option value="Restaurant">Restaurant</option>
-        <option value="Digital Agency">Digital Agency</option>
-        <option value="Other Local Business">Other Local Business</option>
-    </select>
+    <form id="businessForm" onsubmit="event.preventDefault(); generateAll();">
 
-    <label for="services">Services Offered</label>
-    <textarea id="services"
-        placeholder="e.g. Hair styling, skincare, makeup, facials"></textarea>
+        <label for="business">Business Name *</label>
+        <input id="business" type="text"
+            placeholder="e.g. Glow & Grace Beauty Studio" required>
 
-    <label for="location">Business Location</label>
-    <input id="location" type="text"
-        placeholder="e.g. Bhopal">
+        <label for="category">Business Category *</label>
+        <select id="category">
+            <option value="Beauty Salon">Beauty Salon</option>
+            <option value="Cafe">Cafe</option>
+            <option value="Clinic">Clinic</option>
+            <option value="Restaurant">Restaurant</option>
+            <option value="Digital Agency">Digital Agency</option>
+            <option value="Fitness Studio">Fitness Studio</option>
+            <option value="Other Local Business">Other Local Business</option>
+        </select>
 
-    <label for="audience">Target Audience</label>
-    <input id="audience" type="text"
-        placeholder="e.g. Women looking for beauty services">
+        <label for="services">Services Offered *</label>
+        <textarea id="services"
+            placeholder="Enter services separated by commas"
+            required></textarea>
 
-    <label for="tone">Writing Tone</label>
-    <select id="tone">
-        <option value="Professional and friendly">Professional and friendly</option>
-        <option value="Elegant and premium">Elegant and premium</option>
-        <option value="Simple and conversational">Simple and conversational</option>
-        <option value="Creative and engaging">Creative and engaging</option>
-    </select>
+        <label for="location">Business Location *</label>
+        <input id="location" type="text"
+            placeholder="e.g. Bhopal" required>
 
-    <button onclick="generatePrompt()">Generate AI Prompt</button>
+        <label for="audience">Target Audience *</label>
+        <input id="audience" type="text"
+            placeholder="e.g. Women looking for beauty services"
+            required>
 
-    <div class="output">
-        <h2>Generated Prompt</h2>
-        <p id="result">Your customized prompt will appear here.</p>
-        <button class="copy-btn" onclick="copyPrompt()">
-            Copy Prompt
+        <label for="tone">Writing Tone</label>
+        <select id="tone">
+            <option value="Professional and friendly">Professional and Friendly</option>
+            <option value="Elegant and premium">Elegant and Premium</option>
+            <option value="Simple and conversational">Simple and Conversational</option>
+            <option value="Creative and engaging">Creative and Engaging</option>
+        </select>
+
+        <label for="goal">Main Business Goal</label>
+        <select id="goal">
+            <option value="Increase appointment bookings">Increase Bookings</option>
+            <option value="Increase customer enquiries">Increase Enquiries</option>
+            <option value="Improve brand awareness">Brand Awareness</option>
+            <option value="Promote services">Promote Services</option>
+        </select>
+
+        <button type="submit" class="primary full">
+            ✨ Generate Website Content
         </button>
-        <p id="message" aria-live="polite"></p>
+
+    </form>
+
+    <div class="button-row">
+        <button type="button" class="danger" onclick="resetAll()">
+            Reset Form
+        </button>
     </div>
+
+    <p class="status" id="formStatus" aria-live="polite"></p>
+
+</section>
+
+<!-- OUTPUT AREA -->
+<section class="card output-card">
+
+    <h2>Generated Results</h2>
+    <p class="subtitle">Your prompt and website content will appear here.</p>
+
+    <div id="emptyState" class="empty-state">
+        <div class="symbol">✦</div>
+        <h3>Ready to create?</h3>
+        <p>Enter business information and click Generate Website Content.</p>
+    </div>
+
+    <div id="results" class="hidden">
+
+        <div class="tabs">
+            <button type="button" class="tab active"
+                onclick="showTab('prompt', this)">AI Prompt</button>
+
+            <button type="button" class="tab"
+                onclick="showTab('home', this)">Homepage</button>
+
+            <button type="button" class="tab"
+                onclick="showTab('services', this)">Services</button>
+
+            <button type="button" class="tab"
+                onclick="showTab('cta', this)">CTA</button>
+        </div>
+
+        <div id="promptPanel" class="result-section">
+            <h3>Structured AI Prompt</h3>
+            <div id="promptOutput" class="result-text"></div>
+            <button class="secondary" onclick="copySection('promptOutput')">
+                Copy AI Prompt
+            </button>
+        </div>
+
+        <div id="homePanel" class="result-section hidden">
+            <h3>Homepage Content</h3>
+            <div id="homeOutput" class="result-text"></div>
+            <button class="secondary" onclick="copySection('homeOutput')">
+                Copy Homepage
+            </button>
+        </div>
+
+        <div id="servicesPanel" class="result-section hidden">
+            <h3>Services Page Content</h3>
+            <div id="servicesOutput" class="result-text"></div>
+            <button class="secondary" onclick="copySection('servicesOutput')">
+                Copy Services
+            </button>
+        </div>
+
+        <div id="ctaPanel" class="result-section hidden">
+            <h3>Call-to-Action Content</h3>
+            <div id="ctaOutput" class="result-text"></div>
+            <button class="secondary" onclick="copySection('ctaOutput')">
+                Copy CTA
+            </button>
+        </div>
+
+        <div class="button-row">
+            <button class="success" onclick="downloadReport()">
+                ↓ Download Full Report
+            </button>
+            <button class="secondary" onclick="copyAll()">
+                Copy All Results
+            </button>
+        </div>
+
+        <p class="status" id="copyStatus" aria-live="polite"></p>
+
+    </div>
+
+</section>
 
 </div>
 
+<section class="feature-strip">
+    <div class="feature">
+        <strong>✦ Smart Prompts</strong>
+        <p>Structured prompts for AI content creation.</p>
+    </div>
+    <div class="feature">
+        <strong>▤ Website Content</strong>
+        <p>Homepage, services and CTA drafts.</p>
+    </div>
+    <div class="feature">
+        <strong>↗ Easy Export</strong>
+        <p>Copy and download generated results.</p>
+    </div>
+</section>
+
+</main>
+
 <footer>
-    <p>Future Interns | Prompt Engineering | Task 1</p>
+    <p><strong>CopyCraft AI</strong> | Future Interns</p>
+    <p>Prompt Engineering Internship | Task 1</p>
     <p>AI Website Copy Generator for Local Businesses</p>
 </footer>
 
 <script>
-function generatePrompt() {
 
-    const business = document.getElementById("business").value.trim();
-    const category = document.getElementById("category").value;
-    const services = document.getElementById("services").value.trim();
-    const location = document.getElementById("location").value.trim();
-    const audience = document.getElementById("audience").value.trim();
-    const tone = document.getElementById("tone").value;
+let currentResults = {};
 
-    if (!business || !services || !location || !audience) {
-        document.getElementById("message").textContent =
-            "Please fill in all business information fields.";
-        return;
-    }
+function getBusinessData() {
+    return {
+        name: document.getElementById("business").value.trim(),
+        category: document.getElementById("category").value,
+        services: document.getElementById("services").value
+            .split(",").map(s => s.trim()).filter(Boolean),
+        location: document.getElementById("location").value.trim(),
+        audience: document.getElementById("audience").value.trim(),
+        tone: document.getElementById("tone").value,
+        goal: document.getElementById("goal").value
+    };
+}
 
-    const prompt = `
-Act as a professional website copywriter and prompt engineering expert.
+function loadSample() {
+    document.getElementById("business").value =
+        "Glow & Grace Beauty Studio";
 
-Create website content for the following local business.
+    document.getElementById("category").value =
+        "Beauty Salon";
 
-BUSINESS DETAILS
-Business Name: ${business}
-Business Category: ${category}
-Services: ${services}
-Location: ${location}
-Target Audience: ${audience}
-Writing Tone: ${tone}
+    document.getElementById("services").value =
+        "Hair Styling, Facials, Makeup, Skincare";
 
-CONTENT REQUIREMENTS
+    document.getElementById("location").value =
+        "Bhopal";
 
-1. Homepage:
-- Create an attractive headline.
-- Write a clear value proposition.
+    document.getElementById("audience").value =
+        "Women looking for beauty and salon services";
+
+    document.getElementById("tone").value =
+        "Elegant and premium";
+
+    document.getElementById("goal").value =
+        "Increase appointment bookings";
+
+    document.getElementById("formStatus").textContent =
+        "Sample business information loaded successfully.";
+}
+
+function createPrompt(data) {
+
+    return `
+ROLE:
+Act as an expert website copywriter and prompt engineering specialist.
+
+BUSINESS DETAILS:
+Business Name: ${data.name}
+Category: ${data.category}
+Location: ${data.location}
+Services: ${data.services.join(", ")}
+Target Audience: ${data.audience}
+Writing Tone: ${data.tone}
+Business Goal: ${data.goal}
+
+TASK:
+Create complete, professional website copy for this business.
+
+SECTION 1 - HOMEPAGE:
+- Write an attractive headline.
+- Create a clear value proposition.
 - Introduce the business.
-- Highlight its main benefits.
+- Explain its customer benefits.
+- Include a welcoming introduction.
 
-2. Services Page:
-- Describe each service.
-- Explain its benefits.
-- Use clear and customer-friendly language.
+SECTION 2 - SERVICES:
+- Describe every service separately.
+- Explain the purpose and benefits of each service.
+- Use customer-friendly language.
+- Organize the descriptions clearly.
 
-3. Call to Action:
-- Write attractive appointment booking messages.
-- Include contact and enquiry messages.
-- Encourage customers to take action.
+SECTION 3 - CALL TO ACTION:
+- Write attractive appointment or enquiry messages.
+- Create booking and contact prompts.
+- Encourage visitors to take action.
 
-QUALITY REQUIREMENTS
-- Use the selected writing tone.
-- Keep the content professional and engaging.
-- Focus on customer needs.
-- Avoid unsupported claims and invented business details.
-- Organize the output with clear headings.
+QUALITY REQUIREMENTS:
+- Maintain a ${data.tone} tone.
+- Write simple, persuasive and readable content.
+- Focus on the needs of ${data.audience}.
+- Include the business location where appropriate.
+- Do not invent prices, awards, reviews, qualifications or guarantees.
+- Do not claim facts that were not provided.
 
-Generate complete, website-ready content for this business.
+Make the final output organized, professional and ready for website editing.
+`;
+}
+
+function createHomepage(data) {
+
+    const serviceList = data.services.join(", ");
+
+    return `
+${data.name}
+${data.category} | ${data.location}
+
+HEADLINE:
+Discover a Better Experience with ${data.name}
+
+SUBHEADLINE:
+Thoughtfully designed ${data.category.toLowerCase()} services for your needs.
+
+INTRODUCTION:
+Welcome to ${data.name}, a ${data.category.toLowerCase()} based in ${data.location}. We focus on providing a welcoming experience and services designed around our customers.
+
+OUR APPROACH:
+We understand that every customer has different needs. Our goal is to make your experience comfortable, convenient and enjoyable.
+
+OUR SERVICES:
+Explore our range of services including ${serviceList}.
+
+WHY CHOOSE US:
+- Customer-focused service.
+- A welcoming experience.
+- Services designed around customer needs.
+- Convenient location in ${data.location}.
+
+CALL TO ACTION:
+Discover our services and get in touch with ${data.name} today.
 `;
 
-    document.getElementById("result").textContent = prompt;
-    document.getElementById("message").textContent =
-        "Your AI prompt has been generated successfully.";
 }
 
-async function copyPrompt() {
+function createServices(data) {
 
-    const prompt = document.getElementById("result").textContent;
-    const message = document.getElementById("message");
+    const descriptions = data.services.map((service, index) => {
+        return `${index + 1}. ${service}
 
-    if (!prompt || prompt === "Your customized prompt will appear here.") {
-        message.textContent = "Please generate a prompt first.";
+Explore our ${service.toLowerCase()} service at ${data.name}. Our aim is to provide a comfortable and customer-focused experience tailored to your preferences. Contact us to learn more about this service.`;
+    });
+
+    return `
+OUR SERVICES
+${data.name}
+
+At ${data.name}, we offer services designed for ${data.audience}.
+
+${descriptions.join("\n\n")}
+
+For further information about our services, contact our team in ${data.location}.
+`;
+}
+
+function createCTA(data) {
+
+    return `
+CALL TO ACTION CONTENT
+${data.name}
+
+1. PRIMARY WEBSITE CTA:
+Ready to explore our services?
+Connect with ${data.name} today.
+
+2. BOOKING CTA:
+Plan your next visit with us.
+Contact our team to enquire about appointments.
+
+3. ENQUIRY CTA:
+Have questions about our services?
+We would be happy to help. Get in touch with us.
+
+4. SOCIAL MEDIA CTA:
+Follow ${data.name} for updates, service information and more.
+
+5. FOOTER CTA:
+Looking for ${data.category.toLowerCase()} services in ${data.location}?
+Contact ${data.name} and take the next step.
+
+MAIN BUSINESS GOAL:
+${data.goal}
+`;
+}
+
+function generateAll() {
+
+    const data = getBusinessData();
+
+    if (!data.name || !data.services.length ||
+        !data.location || !data.audience) {
+
+        document.getElementById("formStatus").textContent =
+            "Please complete all required fields.";
         return;
     }
 
+    currentResults = {
+        prompt: createPrompt(data),
+        home: createHomepage(data),
+        services: createServices(data),
+        cta: createCTA(data)
+    };
+
+    document.getElementById("promptOutput").textContent =
+        currentResults.prompt;
+
+    document.getElementById("homeOutput").textContent =
+        currentResults.home;
+
+    document.getElementById("servicesOutput").textContent =
+        currentResults.services;
+
+    document.getElementById("ctaOutput").textContent =
+        currentResults.cta;
+
+    document.getElementById("emptyState").classList.add("hidden");
+    document.getElementById("results").classList.remove("hidden");
+
+    document.getElementById("formStatus").textContent =
+        "Website content and AI prompt generated successfully!";
+
+    document.getElementById("copyStatus").textContent = "";
+
+    showTab("prompt", document.querySelector(".tab"));
+}
+
+function showTab(name, button) {
+
+    const panels = ["prompt", "home", "services", "cta"];
+
+    panels.forEach(panel => {
+        document.getElementById(panel + "Panel")
+            .classList.add("hidden");
+    });
+
+    document.getElementById(name + "Panel")
+        .classList.remove("hidden");
+
+    document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+}
+
+async function copyText(text) {
+
+    const status = document.getElementById("copyStatus");
+
     try {
-        await navigator.clipboard.writeText(prompt);
-        message.textContent = "Prompt copied successfully!";
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+
+            if (!document.execCommand("copy")) {
+                throw new Error("Copy unavailable");
+            }
+
+            area.remove();
+        }
+
+        status.textContent = "Copied successfully!";
     } catch (error) {
-        message.textContent =
-            "Copy was blocked. Please select and copy the prompt manually.";
+        status.textContent =
+            "Copy unavailable. Please select and copy the text manually.";
     }
 }
+
+function copySection(id) {
+
+    const text = document.getElementById(id).textContent;
+    copyText(text);
+}
+
+function copyAll() {
+
+    if (!currentResults.prompt) return;
+
+    const fullText = Object.entries(currentResults)
+        .map(([key, value]) => key.toUpperCase() + "\n\n" + value)
+        .join("\n\n-------------------------\n\n");
+
+    copyText(fullText);
+}
+
+function downloadReport() {
+
+    if (!currentResults.prompt) return;
+
+    const fullText = `
+COPYCRAFT AI - WEBSITE COPY REPORT
+Future Interns | Prompt Engineering | Task 1
+
+${currentResults.prompt}
+
+================================
+
+HOMEPAGE CONTENT
+${currentResults.home}
+
+================================
+
+SERVICES CONTENT
+${currentResults.services}
+
+================================
+
+CALL TO ACTION CONTENT
+${currentResults.cta}
+`;
+
+    const blob = new Blob([fullText], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "CopyCraft_AI_Project_Report.txt";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    document.getElementById("copyStatus").textContent =
+        "Your report download has started.";
+}
+
+function resetAll() {
+
+    document.getElementById("businessForm").reset();
+
+    currentResults = {};
+
+    document.getElementById("results").classList.add("hidden");
+    document.getElementById("emptyState").classList.remove("hidden");
+
+    document.getElementById("formStatus").textContent =
+        "Form and generated content have been cleared.";
+
+    document.getElementById("copyStatus").textContent = "";
+}
+
 </script>
 
 </body>
 </html>
-
