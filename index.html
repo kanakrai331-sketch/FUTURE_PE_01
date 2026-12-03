@@ -1,387 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Create professional website copy and AI prompts for local businesses.">
-<title>CopyCraft AI | Website Copy Generator</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create professional website copy and AI prompts for local businesses.">
+  <title>CopyCraft AI | Website Copy Generator</title>
+  <!-- Properly linked external stylesheet -->
+  <link rel="stylesheet" href="style.css">
 </head>
-:root {
-    --primary: #6250b5;
-    --primary-dark: #49388f;
-    --light: #f5f3ff;
-    --text: #25233a;
-    --muted: #77758a;
-    --border: #e7e4f0;
-    --white: #ffffff;
-    --green: #18865b;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Inter, Arial, sans-serif;
-    background: #f7f7fb;
-    color: var(--text);
-    line-height: 1.6;
-}
-
-header {
-    background: linear-gradient(120deg, #49388f, #7662cc);
-    color: white;
-    padding: 24px 7%;
-}
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: #d8ceff;
-}
-
-.nav-label {
-    font-size: 13px;
-    color: #eeeaff;
-    border: 1px solid #b9aaff;
-    padding: 5px 12px;
-    border-radius: 20px;
-}
-
-.hero {
-    max-width: 850px;
-    margin: 55px auto 30px;
-    text-align: center;
-}
-
-.hero h1 {
-    font-size: clamp(30px, 5vw, 46px);
-    line-height: 1.2;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    color: #e9e4ff;
-    font-size: 16px;
-}
-
-main {
-    max-width: 1150px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-.layout {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 24px;
-    align-items: start;
-}
-
-.card {
-    background: var(--white);
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 5px 20px rgba(44, 35, 90, 0.04);
-}
-
-.card h2 {
-    font-size: 21px;
-    margin-bottom: 6px;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin: 15px 0 6px;
-}
-
-input, select, textarea {
-    width: 100%;
-    border: 1px solid var(--border);
-    padding: 12px;
-    border-radius: 8px;
-    background: white;
-    color: var(--text);
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-}
-
-input:focus, select:focus, textarea:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(98, 80, 181, 0.10);
-}
-
-textarea {
-    min-height: 85px;
-    resize: vertical;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
-    padding: 11px 15px;
-    font-size: 13px;
-    font-weight: 700;
-    font-family: inherit;
-    transition: 0.2s;
-}
-
-button:hover {
-    opacity: 0.88;
-    transform: translateY(-1px);
-}
-
-.primary {
-    background: var(--primary);
-    color: white;
-}
-
-.secondary {
-    background: #eeebfa;
-    color: var(--primary-dark);
-}
-
-.success {
-    background: var(--green);
-    color: white;
-}
-
-.danger {
-    background: #fff0f0;
-    color: #bd4040;
-}
-
-.full {
-    width: 100%;
-    margin-top: 20px;
-    padding: 14px;
-}
-
-.sample-btn {
-    width: 100%;
-    margin: 15px 0 4px;
-}
-
-.button-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 15px;
-}
-
-.output-card {
-    min-height: 500px;
-}
-
-.status {
-    color: var(--green);
-    font-size: 13px;
-    margin-top: 12px;
-    min-height: 20px;
-}
-
-.empty-state {
-    background: var(--light);
-    border: 1px dashed #cfc5f0;
-    border-radius: 12px;
-    padding: 35px 20px;
-    text-align: center;
-    color: var(--muted);
-    margin-top: 20px;
-}
-
-.empty-state .symbol {
-    font-size: 36px;
-    margin-bottom: 10px;
-}
-
-.tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 20px 0;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 12px;
-}
-
-.tab {
-    background: #f0eef6;
-    color: #55516c;
-}
-
-.tab.active {
-    background: var(--primary);
-    color: white;
-}
-
-.result-section {
-    background: #faf9ff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px;
-    margin-top: 12px;
-}
-
-.result-section h3 {
-    font-size: 16px;
-    margin-bottom: 10px;
-    color: var(--primary-dark);
-}
-
-.result-text {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    font-size: 14px;
-    color: #464359;
-    line-height: 1.8;
-}
-
-.result-section button {
-    margin-top: 14px;
-}
-
-.feature-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.feature {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px;
-    text-align: center;
-}
-
-.feature strong {
-    display: block;
-    color: var(--primary-dark);
-    margin-bottom: 5px;
-}
-
-.feature p {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-footer {
-    background: #27213e;
-    color: #ddd7f6;
-    padding: 28px 15px;
-    text-align: center;
-    font-size: 13px;
-    margin-top: 45px;
-}
-
-footer p {
-    margin: 4px;
-}
-
-.hidden {
-    display: none !important;
-}
-
-@media (max-width: 800px) {
-    .layout {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        margin-top: 38px;
-    }
-
-    .feature-strip {
-        grid-template-columns: 1fr;
-    }
-
-    header {
-        padding: 20px;
-    }
-
-    .card {
-        padding: 18px;
-    }
-}
-
-@media (max-width: 420px) {
-    .navbar {
-        align-items: flex-start;
-    }
-
-    .logo {
-        font-size: 19px;
-    }
-
-    .nav-label {
-        font-size: 11px;
-    }
-}
-</style>
-</head>
-
 <body>
 
-<header>
+  <header>
     <nav class="navbar">
-        <div class="logo">CopyCraft <span>AI.</span></div>
-        <div class="nav-label">Prompt Engineering Project</div>
+      <div class="logo">CopyCraft <span>AI.</span></div>
+      <div class="nav-label">Prompt Engineering Project</div>
     </nav>
 
-    <section class="hero">
-        <h1>AI Website Copy Generator</h1>
-        <p>Create professional, engaging and customer-focused website content for local businesses.</p>
-    </section>
-</header>
+    <div class="hero">
+      <h1>AI Website Copy Generator</h1>
+      <p>Create professional, engaging and customer-focused website content for local businesses.</p>
+    </div>
+  </header>
 
-<main>
+  <main>
+    <div class="layout">
 
-<div class="layout">
+      <!-- BUSINESS INPUT FORM -->
+      <section class="card">
+        <h2>Business Information</h2>
+        <p class="subtitle">Enter your details to create customized website content.</p>
 
-<!-- BUSINESS INPUT FORM -->
-<section class="card">
+        <button type="button" class="secondary sample-btn" onclick="loadSample()">
+          ✨ Load Sample Business
+        </button>
 
-    <h2>Business Information</h2>
-    <p class="subtitle">Enter your details to create customized website content.</p>
+        <form id="businessForm" onsubmit="event.preventDefault(); generateAll();">
+          <label for="business">Business Name *</label>
+          <input id="business" type="text" placeholder="e.g. Glow & Grace Beauty Studio" required>
 
-    <button type="button" class="secondary sample-btn" onclick="loadSample()">
-        ✨ Load Sample Business
-    </button>
-
-    <form id="businessForm" onsubmit="event.preventDefault(); generateAll();">
-
-        <label for="business">Business Name *</label>
-        <input id="business" type="text"
-            placeholder="e.g. Glow & Grace Beauty Studio" required>
-
-        <label for="category">Business Category *</label>
-        <select id="category">
+          <label for="category">Business Category *</label>
+          <select id="category">
             <option value="Beauty Salon">Beauty Salon</option>
             <option value="Cafe">Cafe</option>
             <option value="Clinic">Clinic</option>
@@ -389,201 +47,166 @@ footer p {
             <option value="Digital Agency">Digital Agency</option>
             <option value="Fitness Studio">Fitness Studio</option>
             <option value="Other Local Business">Other Local Business</option>
-        </select>
+          </select>
 
-        <label for="services">Services Offered *</label>
-        <textarea id="services"
-            placeholder="Enter services separated by commas"
-            required></textarea>
+          <label for="services">Services Offered *</label>
+          <textarea id="services" placeholder="Enter services separated by commas" required></textarea>
 
-        <label for="location">Business Location *</label>
-        <input id="location" type="text"
-            placeholder="e.g. Bhopal" required>
+          <label for="location">Business Location *</label>
+          <input id="location" type="text" placeholder="e.g. Bhopal" required>
 
-        <label for="audience">Target Audience *</label>
-        <input id="audience" type="text"
-            placeholder="e.g. Women looking for beauty services"
-            required>
+          <label for="audience">Target Audience *</label>
+          <input id="audience" type="text" placeholder="e.g. Women looking for beauty services" required>
 
-        <label for="tone">Writing Tone</label>
-        <select id="tone">
+          <label for="tone">Writing Tone</label>
+          <select id="tone">
             <option value="Professional and friendly">Professional and Friendly</option>
             <option value="Elegant and premium">Elegant and Premium</option>
             <option value="Simple and conversational">Simple and Conversational</option>
             <option value="Creative and engaging">Creative and Engaging</option>
-        </select>
+          </select>
 
-        <label for="goal">Main Business Goal</label>
-        <select id="goal">
+          <label for="goal">Main Business Goal</label>
+          <select id="goal">
             <option value="Increase appointment bookings">Increase Bookings</option>
             <option value="Increase customer enquiries">Increase Enquiries</option>
             <option value="Improve brand awareness">Brand Awareness</option>
             <option value="Promote services">Promote Services</option>
-        </select>
+          </select>
 
-        <button type="submit" class="primary full">
+          <button type="submit" class="primary full">
             ✨ Generate Website Content
-        </button>
-
-    </form>
-
-    <div class="button-row">
-        <button type="button" class="danger" onclick="resetAll()">
-            Reset Form
-        </button>
-    </div>
-
-    <p class="status" id="formStatus" aria-live="polite"></p>
-
-</section>
-
-<!-- OUTPUT AREA -->
-<section class="card output-card">
-
-    <h2>Generated Results</h2>
-    <p class="subtitle">Your prompt and website content will appear here.</p>
-
-    <div id="emptyState" class="empty-state">
-        <div class="symbol">✦</div>
-        <h3>Ready to create?</h3>
-        <p>Enter business information and click Generate Website Content.</p>
-    </div>
-
-    <div id="results" class="hidden">
-
-        <div class="tabs">
-            <button type="button" class="tab active"
-                onclick="showTab('prompt', this)">AI Prompt</button>
-
-            <button type="button" class="tab"
-                onclick="showTab('home', this)">Homepage</button>
-
-            <button type="button" class="tab"
-                onclick="showTab('services', this)">Services</button>
-
-            <button type="button" class="tab"
-                onclick="showTab('cta', this)">CTA</button>
-        </div>
-
-        <div id="promptPanel" class="result-section">
-            <h3>Structured AI Prompt</h3>
-            <div id="promptOutput" class="result-text"></div>
-            <button class="secondary" onclick="copySection('promptOutput')">
-                Copy AI Prompt
-            </button>
-        </div>
-
-        <div id="homePanel" class="result-section hidden">
-            <h3>Homepage Content</h3>
-            <div id="homeOutput" class="result-text"></div>
-            <button class="secondary" onclick="copySection('homeOutput')">
-                Copy Homepage
-            </button>
-        </div>
-
-        <div id="servicesPanel" class="result-section hidden">
-            <h3>Services Page Content</h3>
-            <div id="servicesOutput" class="result-text"></div>
-            <button class="secondary" onclick="copySection('servicesOutput')">
-                Copy Services
-            </button>
-        </div>
-
-        <div id="ctaPanel" class="result-section hidden">
-            <h3>Call-to-Action Content</h3>
-            <div id="ctaOutput" class="result-text"></div>
-            <button class="secondary" onclick="copySection('ctaOutput')">
-                Copy CTA
-            </button>
-        </div>
+          </button>
+        </form>
 
         <div class="button-row">
-            <button class="success" onclick="downloadReport()">
-                ↓ Download Full Report
-            </button>
-            <button class="secondary" onclick="copyAll()">
-                Copy All Results
-            </button>
+          <button type="button" class="danger" onclick="resetAll()">
+            Reset Form
+          </button>
         </div>
 
-        <p class="status" id="copyStatus" aria-live="polite"></p>
+        <p class="status" id="formStatus" aria-live="polite"></p>
+      </section>
+
+      <!-- OUTPUT AREA -->
+      <section class="card output-card">
+        <h2>Generated Results</h2>
+        <p class="subtitle">Your prompt and website content will appear here.</p>
+
+        <div id="emptyState" class="empty-state">
+          <div class="symbol">✦</div>
+          <h3>Ready to create?</h3>
+          <p>Enter business information and click Generate Website Content.</p>
+        </div>
+
+        <div id="results" class="hidden">
+          <div class="tabs">
+            <button type="button" class="tab active" onclick="showTab('prompt', this)">AI Prompt</button>
+            <button type="button" class="tab" onclick="showTab('home', this)">Homepage</button>
+            <button type="button" class="tab" onclick="showTab('services', this)">Services</button>
+            <button type="button" class="tab" onclick="showTab('cta', this)">CTA</button>
+          </div>
+
+          <div id="promptPanel" class="result-section">
+            <h3>Structured AI Prompt</h3>
+            <div id="promptOutput" class="result-text"></div>
+            <button type="button" class="secondary" onclick="copySection('promptOutput')">
+              Copy AI Prompt
+            </button>
+          </div>
+
+          <div id="homePanel" class="result-section hidden">
+            <h3>Homepage Content</h3>
+            <div id="homeOutput" class="result-text"></div>
+            <button type="button" class="secondary" onclick="copySection('homeOutput')">
+              Copy Homepage
+            </button>
+          </div>
+
+          <div id="servicesPanel" class="result-section hidden">
+            <h3>Services Page Content</h3>
+            <div id="servicesOutput" class="result-text"></div>
+            <button type="button" class="secondary" onclick="copySection('servicesOutput')">
+              Copy Services
+            </button>
+          </div>
+
+          <div id="ctaPanel" class="result-section hidden">
+            <h3>Call-to-Action Content</h3>
+            <div id="ctaOutput" class="result-text"></div>
+            <button type="button" class="secondary" onclick="copySection('ctaOutput')">
+              Copy CTA
+            </button>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="success" onclick="downloadReport()">
+              ↓ Download Full Report
+            </button>
+            <button type="button" class="secondary" onclick="copyAll()">
+              Copy All Results
+            </button>
+          </div>
+
+          <p class="status" id="copyStatus" aria-live="polite"></p>
+        </div>
+      </section>
 
     </div>
 
-</section>
-
-</div>
-
-<section class="feature-strip">
-    <div class="feature">
+    <div class="feature-strip">
+      <div class="feature">
         <strong>✦ Smart Prompts</strong>
         <p>Structured prompts for AI content creation.</p>
-    </div>
-    <div class="feature">
+      </div>
+      <div class="feature">
         <strong>▤ Website Content</strong>
         <p>Homepage, services and CTA drafts.</p>
-    </div>
-    <div class="feature">
+      </div>
+      <div class="feature">
         <strong>↗ Easy Export</strong>
         <p>Copy and download generated results.</p>
+      </div>
     </div>
-</section>
+  </main>
 
-</main>
-
-<footer>
+  <footer>
     <p><strong>CopyCraft AI</strong> | Future Interns</p>
     <p>Prompt Engineering Internship | Task 1</p>
     <p>AI Website Copy Generator for Local Businesses</p>
-</footer>
+  </footer>
 
-<script>
+  <script>
+    let currentResults = {};
 
-let currentResults = {};
-
-function getBusinessData() {
-    return {
+    function getBusinessData() {
+      return {
         name: document.getElementById("business").value.trim(),
         category: document.getElementById("category").value,
         services: document.getElementById("services").value
-            .split(",").map(s => s.trim()).filter(Boolean),
+          .split(",").map(s => s.trim()).filter(Boolean),
         location: document.getElementById("location").value.trim(),
         audience: document.getElementById("audience").value.trim(),
         tone: document.getElementById("tone").value,
         goal: document.getElementById("goal").value
-    };
-}
+      };
+    }
 
-function loadSample() {
-    document.getElementById("business").value =
-        "Glow & Grace Beauty Studio";
+    function loadSample() {
+      document.getElementById("business").value = "Glow & Grace Beauty Studio";
+      document.getElementById("category").value = "Beauty Salon";
+      document.getElementById("services").value = "Hair Styling, Facials, Makeup, Skincare";
+      document.getElementById("location").value = "Bhopal";
+      document.getElementById("audience").value = "Women looking for beauty and salon services";
+      document.getElementById("tone").value = "Elegant and premium";
+      document.getElementById("goal").value = "Increase appointment bookings";
 
-    document.getElementById("category").value =
-        "Beauty Salon";
-
-    document.getElementById("services").value =
-        "Hair Styling, Facials, Makeup, Skincare";
-
-    document.getElementById("location").value =
-        "Bhopal";
-
-    document.getElementById("audience").value =
-        "Women looking for beauty and salon services";
-
-    document.getElementById("tone").value =
-        "Elegant and premium";
-
-    document.getElementById("goal").value =
-        "Increase appointment bookings";
-
-    document.getElementById("formStatus").textContent =
+      document.getElementById("formStatus").textContent =
         "Sample business information loaded successfully.";
-}
+    }
 
-function createPrompt(data) {
-
-    return `
-ROLE:
+    function createPrompt(data) {
+      return `ROLE:
 Act as an expert website copywriter and prompt engineering specialist.
 
 BUSINESS DETAILS:
@@ -624,16 +247,13 @@ QUALITY REQUIREMENTS:
 - Do not invent prices, awards, reviews, qualifications or guarantees.
 - Do not claim facts that were not provided.
 
-Make the final output organized, professional and ready for website editing.
-`;
-}
+Make the final output organized, professional and ready for website editing.`;
+    }
 
-function createHomepage(data) {
+    function createHomepage(data) {
+      const serviceList = data.services.join(", ");
 
-    const serviceList = data.services.join(", ");
-
-    return `
-${data.name}
+      return `${data.name}
 ${data.category} | ${data.location}
 
 HEADLINE:
@@ -658,35 +278,28 @@ WHY CHOOSE US:
 - Convenient location in ${data.location}.
 
 CALL TO ACTION:
-Discover our services and get in touch with ${data.name} today.
-`;
+Discover our services and get in touch with ${data.name} today.`;
+    }
 
-}
-
-function createServices(data) {
-
-    const descriptions = data.services.map((service, index) => {
+    function createServices(data) {
+      const descriptions = data.services.map((service, index) => {
         return `${index + 1}. ${service}
 
 Explore our ${service.toLowerCase()} service at ${data.name}. Our aim is to provide a comfortable and customer-focused experience tailored to your preferences. Contact us to learn more about this service.`;
-    });
+      });
 
-    return `
-OUR SERVICES
+      return `OUR SERVICES
 ${data.name}
 
 At ${data.name}, we offer services designed for ${data.audience}.
 
 ${descriptions.join("\n\n")}
 
-For further information about our services, contact our team in ${data.location}.
-`;
-}
+For further information about our services, contact our team in ${data.location}.`;
+    }
 
-function createCTA(data) {
-
-    return `
-CALL TO ACTION CONTENT
+    function createCTA(data) {
+      return `CALL TO ACTION CONTENT
 ${data.name}
 
 1. PRIMARY WEBSITE CTA:
@@ -709,123 +322,103 @@ Looking for ${data.category.toLowerCase()} services in ${data.location}?
 Contact ${data.name} and take the next step.
 
 MAIN BUSINESS GOAL:
-${data.goal}
-`;
-}
-
-function generateAll() {
-
-    const data = getBusinessData();
-
-    if (!data.name || !data.services.length ||
-        !data.location || !data.audience) {
-
-        document.getElementById("formStatus").textContent =
-            "Please complete all required fields.";
-        return;
+${data.goal}`;
     }
 
-    currentResults = {
+    function generateAll() {
+      const data = getBusinessData();
+
+      if (!data.name || !data.services.length || !data.location || !data.audience) {
+        document.getElementById("formStatus").textContent =
+          "Please complete all required fields.";
+        return;
+      }
+
+      currentResults = {
         prompt: createPrompt(data),
         home: createHomepage(data),
         services: createServices(data),
         cta: createCTA(data)
-    };
+      };
 
-    document.getElementById("promptOutput").textContent =
-        currentResults.prompt;
+      document.getElementById("promptOutput").textContent = currentResults.prompt;
+      document.getElementById("homeOutput").textContent = currentResults.home;
+      document.getElementById("servicesOutput").textContent = currentResults.services;
+      document.getElementById("ctaOutput").textContent = currentResults.cta;
 
-    document.getElementById("homeOutput").textContent =
-        currentResults.home;
+      document.getElementById("emptyState").classList.add("hidden");
+      document.getElementById("results").classList.remove("hidden");
 
-    document.getElementById("servicesOutput").textContent =
-        currentResults.services;
-
-    document.getElementById("ctaOutput").textContent =
-        currentResults.cta;
-
-    document.getElementById("emptyState").classList.add("hidden");
-    document.getElementById("results").classList.remove("hidden");
-
-    document.getElementById("formStatus").textContent =
+      document.getElementById("formStatus").textContent =
         "Website content and AI prompt generated successfully!";
+      document.getElementById("copyStatus").textContent = "";
 
-    document.getElementById("copyStatus").textContent = "";
+      showTab("prompt", document.querySelector(".tab"));
+    }
 
-    showTab("prompt", document.querySelector(".tab"));
-}
+    function showTab(name, button) {
+      const panels = ["prompt", "home", "services", "cta"];
 
-function showTab(name, button) {
+      panels.forEach(panel => {
+        document.getElementById(panel + "Panel").classList.add("hidden");
+      });
 
-    const panels = ["prompt", "home", "services", "cta"];
+      document.getElementById(name + "Panel").classList.remove("hidden");
 
-    panels.forEach(panel => {
-        document.getElementById(panel + "Panel")
-            .classList.add("hidden");
-    });
-
-    document.getElementById(name + "Panel")
-        .classList.remove("hidden");
-
-    document.querySelectorAll(".tab").forEach(tab => {
+      document.querySelectorAll(".tab").forEach(tab => {
         tab.classList.remove("active");
-    });
+      });
 
-    if (button) button.classList.add("active");
-}
+      if (button) button.classList.add("active");
+    }
 
-async function copyText(text) {
+    async function copyText(text) {
+      const status = document.getElementById("copyStatus");
 
-    const status = document.getElementById("copyStatus");
-
-    try {
+      try {
         if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(text);
         } else {
-            const area = document.createElement("textarea");
-            area.value = text;
-            area.style.position = "fixed";
-            area.style.opacity = "0";
-            document.body.appendChild(area);
-            area.select();
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
 
-            if (!document.execCommand("copy")) {
-                throw new Error("Copy unavailable");
-            }
+          if (!document.execCommand("copy")) {
+            throw new Error("Copy unavailable");
+          }
 
-            area.remove();
+          area.remove();
         }
 
         status.textContent = "Copied successfully!";
-    } catch (error) {
+      } catch (error) {
         status.textContent =
-            "Copy unavailable. Please select and copy the text manually.";
+          "Copy unavailable. Please select and copy the text manually.";
+      }
     }
-}
 
-function copySection(id) {
+    function copySection(id) {
+      const text = document.getElementById(id).textContent;
+      copyText(text);
+    }
 
-    const text = document.getElementById(id).textContent;
-    copyText(text);
-}
+    function copyAll() {
+      if (!currentResults.prompt) return;
 
-function copyAll() {
-
-    if (!currentResults.prompt) return;
-
-    const fullText = Object.entries(currentResults)
+      const fullText = Object.entries(currentResults)
         .map(([key, value]) => key.toUpperCase() + "\n\n" + value)
         .join("\n\n-------------------------\n\n");
 
-    copyText(fullText);
-}
+      copyText(fullText);
+    }
 
-function downloadReport() {
+    function downloadReport() {
+      if (!currentResults.prompt) return;
 
-    if (!currentResults.prompt) return;
-
-    const fullText = `
-COPYCRAFT AI - WEBSITE COPY REPORT
+      const fullText = `COPYCRAFT AI - WEBSITE COPY REPORT
 Future Interns | Prompt Engineering | Task 1
 
 ${currentResults.prompt}
@@ -843,50 +436,37 @@ ${currentResults.services}
 ================================
 
 CALL TO ACTION CONTENT
-${currentResults.cta}
-`;
+${currentResults.cta}`;
 
-    const blob = new Blob([fullText], {
-        type: "text/plain;charset=utf-8"
-    });
+      const blob = new Blob([fullText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+      link.href = url;
+      link.download = "CopyCraft_AI_Project_Report.txt";
 
-    link.href = url;
-    link.download = "CopyCraft_AI_Project_Report.txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+      URL.revokeObjectURL(url);
 
-    URL.revokeObjectURL(url);
-
-    document.getElementById("copyStatus").textContent =
+      document.getElementById("copyStatus").textContent =
         "Your report download has started.";
-}
+    }
 
-function resetAll() {
+    function resetAll() {
+      document.getElementById("businessForm").reset();
+      currentResults = {};
 
-    document.getElementById("businessForm").reset();
+      document.getElementById("results").classList.add("hidden");
+      document.getElementById("emptyState").classList.remove("hidden");
 
-    currentResults = {};
-
-    document.getElementById("results").classList.add("hidden");
-    document.getElementById("emptyState").classList.remove("hidden");
-
-    document.getElementById("formStatus").textContent =
+      document.getElementById("formStatus").textContent =
         "Form and generated content have been cleared.";
-
-    document.getElementById("copyStatus").textContent = "";
-}
-
-</script>
+      document.getElementById("copyStatus").textContent = "";
+    }
+  </script>
 
 </body>
 </html>
-
-
-
-   
-           
