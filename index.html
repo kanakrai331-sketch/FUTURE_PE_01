@@ -2,608 +2,462 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CopyCraft AI helps local businesses create website copy, SEO descriptions, social media captions and FAQs.">
-  <meta name="theme-color" content="#635bdb">
-  <title>CopyCraft AI | Business Content Studio</title>
-  <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CopyCraft AI - Website copy, SEO and social media content generator.">
+<title>CopyCraft AI | Smart Business Content Studio</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page-glow glow-one"></div>
-  <div class="page-glow glow-two"></div>
 
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="CopyCraft AI home">
-      <span class="brand-mark">✦</span>
-      <span>CopyCraft <b>AI</b></span>
-    </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#workspace">Workspace</a>
-      <a href="#features">Features</a>
-      <a href="#history">History</a>
-    </nav>
-    <div class="top-actions">
-      <span class="version-pill">PROMPT STUDIO 2.0</span>
-      <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+<header class="hero">
+  <nav class="navbar">
+    <a class="logo" href="#">CopyCraft <span>AI.</span></a>
+    <div class="nav-right">
+      <span class="nav-label">Prompt Engineering Studio</span>
+      <button type="button" class="theme-btn" id="themeBtn">🌙 Theme</button>
     </div>
-  </header>
+  </nav>
+  <div class="hero-content">
+    <span class="eyebrow">✦ YOUR SMART CONTENT PARTNER</span>
+    <h1>Create Better Content.<br><span>Grow Your Business.</span></h1>
+    <p>Generate professional website copy, SEO essentials and engaging social media content for any business.</p>
+  </div>
+  <div class="hero-stats">
+    <div><strong>03</strong><small>Content Studios</small></div>
+    <div><strong>20+</strong><small>Business Categories</small></div>
+    <div><strong>100%</strong><small>Free to Use</small></div>
+  </div>
+</header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR BUSINESS CONTENT STUDIO</span>
-        <h1>Words that make<br><span>your business shine.</span></h1>
-        <p>Create engaging website copy, SEO content and social posts for your business — all in one simple workspace.</p>
-        <a class="hero-button" href="#workspace">Start creating <span>↗</span></a>
-        <div class="hero-trust">
-          <span>✦ Easy to use</span>
-          <span>✦ Ready-to-edit drafts</span>
-          <span>✦ Free to explore</span>
-        </div>
+<main>
+  <section class="intro">
+    <div>
+      <span class="section-tag">GET STARTED</span>
+      <h2>Tell us about your business</h2>
+      <p>Fill in your business details to create customized marketing content.</p>
+    </div>
+    <button type="button" class="btn secondary" id="sampleBtn">✨ Load Sample</button>
+  </section>
+
+  <section class="workspace">
+    <section class="card form-card">
+      <div class="card-heading">
+        <div class="heading-icon">🏢</div>
+        <div><h3>Business Information</h3><p>Your business details</p></div>
       </div>
-      <div class="hero-art" aria-label="CopyCraft content creation illustration">
-        <div class="orbit orbit-a"></div>
-        <div class="orbit orbit-b"></div>
-        <div class="art-card art-card-back">
-          <span class="art-mini-icon">Aa</span>
-          <div class="art-lines"><i></i><i></i><i></i></div>
-        </div>
-        <div class="art-card art-card-front">
-          <div class="art-card-top">
-            <span class="art-dot"></span>
-            <span class="art-dot"></span>
-            <span class="art-dot"></span>
-            <span class="art-label">CONTENT PREVIEW</span>
+
+      <form id="businessForm">
+        <label for="business">Business Name *</label>
+        <input id="business" required maxlength="80" placeholder="e.g. Green Harvest Farms">
+
+        <label for="tagline">Business Tagline</label>
+        <input id="tagline" placeholder="e.g. Growing a greener tomorrow">
+
+        <label for="category">Business Category *</label>
+        <select id="category" required>
+          <option value="">Select your business category</option>
+          <option>Agriculture & Farming</option>
+          <option>Organic Farming</option>
+          <option>Dairy & Animal Husbandry</option>
+          <option>AgriTech & Farm Equipment</option>
+          <option>Beauty Salon</option>
+          <option>Education & Coaching</option>
+          <option>School & College</option>
+          <option>Healthcare & Clinic</option>
+          <option>Pharmacy</option>
+          <option>Restaurant & Food</option>
+          <option>Cafe & Bakery</option>
+          <option>Retail & Shopping</option>
+          <option>Clothing & Fashion</option>
+          <option>Technology & IT</option>
+          <option>Digital Marketing Agency</option>
+          <option>Software & Web Development</option>
+          <option>Real Estate</option>
+          <option>Travel & Tourism</option>
+          <option>Hotel & Hospitality</option>
+          <option>Fitness & Gym</option>
+          <option>Financial Services</option>
+          <option>Automobile & Repair</option>
+          <option>Home Services</option>
+          <option>Handicrafts & Handmade Products</option>
+          <option>NGO & Social Enterprise</option>
+          <option>Other Local Business</option>
+        </select>
+
+        <label for="services">Products / Services Offered *</label>
+        <textarea id="services" required placeholder="e.g. Organic vegetables, seeds, crop consultation"></textarea>
+
+        <div class="form-grid">
+          <div>
+            <label for="location">Business Location *</label>
+            <input id="location" required placeholder="e.g. Bhopal, India">
           </div>
-          <div class="art-spark">✦</div>
-          <h3>Make every<br>word count.</h3>
-          <div class="art-lines"><i></i><i></i><i></i></div>
-          <div class="art-chip">✧ Crafted for your brand</div>
+          <div>
+            <label for="audience">Target Audience *</label>
+            <input id="audience" required placeholder="e.g. Local farmers">
+          </div>
         </div>
-        <span class="float-star star-one">✦</span>
-        <span class="float-star star-two">✧</span>
-        <span class="float-tag">✨ Create something great</span>
-      </div>
+
+        <label for="tone">Writing Style</label>
+        <select id="tone">
+          <option>Professional and Friendly</option>
+          <option>Elegant and Premium</option>
+          <option>Simple and Conversational</option>
+          <option>Creative and Engaging</option>
+          <option>Informative and Educational</option>
+          <option>Persuasive and Sales-focused</option>
+        </select>
+
+        <label for="goal">Main Business Goal</label>
+        <select id="goal">
+          <option>Increase customer enquiries</option>
+          <option>Increase sales and bookings</option>
+          <option>Improve brand awareness</option>
+          <option>Promote products and services</option>
+          <option>Build customer trust</option>
+          <option>Generate website traffic</option>
+        </select>
+
+        <label for="language">Content Language</label>
+        <select id="language">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+        </select>
+
+        <button type="submit" class="btn primary generate-btn">
+          ✨ Generate My Content Pack
+        </button>
+        <button type="button" class="btn reset-btn" id="resetBtn">↺ Reset Form</button>
+        <p id="formStatus" class="status" aria-live="polite"></p>
+      </form>
     </section>
 
-    <section class="stats-strip" aria-label="Workspace highlights">
-      <div><strong>06</strong><span>Content tools</span></div>
-      <div><strong>02</strong><span>Languages</span></div>
-      <div><strong>100%</strong><span>Editable drafts</span></div>
-      <div><strong>01</strong><span>Simple workspace</span></div>
-    </section>
-
-    <section class="workspace-section" id="workspace">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">LET'S GET CREATIVE</span>
-          <h2>Your content workspace</h2>
-          <p>Tell us about your business and choose what you'd like to create.</p>
-        </div>
-        <button class="button button-soft" id="loadSample" type="button">✦ Load sample business</button>
+    <section class="card results-card">
+      <div class="card-heading">
+        <div class="heading-icon">✦</div>
+        <div><h3>Content Studio</h3><p>Your generated marketing materials</p></div>
       </div>
 
-      <div class="workspace-grid">
-        <section class="panel form-panel">
-          <div class="panel-heading">
-            <div class="panel-icon">▤</div>
-            <div>
-              <h3>Business details</h3>
-              <p>A little about your brand</p>
-            </div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✧</div>
+        <h3>Your content journey starts here!</h3>
+        <p>Enter your business information and generate your first content pack.</p>
+        <div class="empty-pills"><span>Website Copy</span><span>SEO</span><span>Social Media</span></div>
+      </div>
+
+      <div id="results" class="hidden">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="website">🌐 Website Copy</button>
+          <button type="button" class="tab" data-tab="seo">🔎 SEO Essentials</button>
+          <button type="button" class="tab" data-tab="social">📱 Social Media</button>
+        </div>
+
+        <div class="output-toolbar">
+          <span id="outputLabel">WEBSITE CONTENT</span>
+          <button type="button" class="btn small secondary" id="copyActiveBtn">📋 Copy Section</button>
+        </div>
+
+        <section class="output-panel" id="websitePanel">
+          <div class="output-block">
+            <h4>Homepage Content</h4>
+            <textarea id="homeOutput" class="editable-output" rows="12"></textarea>
           </div>
-
-          <form id="businessForm">
-            <div class="field">
-              <label for="business">Business name <span>*</span></label>
-              <input id="business" name="business" type="text" placeholder="e.g. Glow & Grace Studio" required maxlength="80">
-            </div>
-
-            <div class="field-grid">
-              <div class="field">
-                <label for="category">Business category</label>
-                <select id="category">
-                  <option>Beauty Salon</option>
-                  <option>Cafe</option>
-                  <option>Clinic</option>
-                  <option>Restaurant</option>
-                  <option>Digital Agency</option>
-                  <option>Fitness Studio</option>
-                  <option>Education</option>
-                  <option>Retail Store</option>
-                  <option>Other Local Business</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="location">Location <span>*</span></label>
-                <input id="location" type="text" placeholder="e.g. Bhopal" required maxlength="80">
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="services">Services or products <span>*</span></label>
-              <textarea id="services" rows="3" placeholder="Separate each service with a comma" required></textarea>
-              <small>Example: Hair styling, facials, makeup</small>
-            </div>
-
-            <div class="field">
-              <label for="audience">Target audience <span>*</span></label>
-              <input id="audience" type="text" placeholder="e.g. Students and young professionals" required maxlength="140">
-            </div>
-
-            <div class="field-grid">
-              <div class="field">
-                <label for="tone">Writing tone</label>
-                <select id="tone">
-                  <option>Professional and friendly</option>
-                  <option>Elegant and premium</option>
-                  <option>Simple and conversational</option>
-                  <option>Creative and energetic</option>
-                  <option>Warm and welcoming</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="language">Content language</label>
-                <select id="language">
-                  <option value="English">English</option>
-                  <option value="Hindi">Hindi</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="goal">Main business goal</label>
-              <select id="goal">
-                <option>Increase bookings</option>
-                <option>Get more enquiries</option>
-                <option>Improve brand awareness</option>
-                <option>Promote services</option>
-                <option>Increase product sales</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="contentType">What would you like to generate?</label>
-              <select id="contentType">
-                <option value="all">Complete content pack</option>
-                <option value="website">Website content</option>
-                <option value="seo">SEO content</option>
-                <option value="social">Social media content</option>
-                <option value="faq">Frequently asked questions</option>
-                <option value="prompt">Structured AI prompt</option>
-              </select>
-            </div>
-
-            <button class="button button-primary generate-button" type="submit">
-              <span>✦</span> Generate content <span class="button-arrow">→</span>
-            </button>
-            <button class="reset-button" id="resetForm" type="button">Reset form</button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
-        </section>
-
-        <section class="panel results-panel" aria-live="polite">
-          <div class="results-heading">
-            <div>
-              <span class="eyebrow">YOUR CREATIVE OUTPUT</span>
-              <h3>Generated content</h3>
-              <p>Your drafts will appear here, ready for you to edit.</p>
-            </div>
-            <span class="output-spark">✦</span>
+          <div class="output-block">
+            <h4>About Us Content</h4>
+            <textarea id="aboutOutput" class="editable-output" rows="7"></textarea>
           </div>
-
-          <div class="empty-state" id="emptyState">
-            <div class="empty-illustration"><span>✧</span><i>✦</i><b>✧</b></div>
-            <h3>Your next great idea starts here.</h3>
-            <p>Complete your business details, choose a content type and hit generate.</p>
-            <div class="empty-tags">
-              <span>Website copy</span><span>SEO</span><span>Social posts</span>
-            </div>
+          <div class="output-block">
+            <h4>Services / Products Content</h4>
+            <textarea id="servicesOutput" class="editable-output" rows="8"></textarea>
           </div>
-
-          <div class="results-content hidden" id="resultsContent">
-            <div class="result-toolbar">
-              <div>
-                <span class="generated-label"><i></i> DRAFT GENERATED</span>
-                <span id="resultBusiness" class="result-business"></span>
-              </div>
-              <div class="toolbar-actions">
-                <button class="button button-soft button-small" id="copyAll" type="button">Copy all</button>
-                <button class="button button-primary button-small" id="downloadReport" type="button">↓ Download</button>
-              </div>
-            </div>
-            <div class="result-tabs" id="resultTabs" role="tablist" aria-label="Generated content sections"></div>
-            <div id="resultPanels"></div>
-            <p class="result-note">Tip: Click inside any draft to edit it before copying or downloading. These are editable template-generated drafts; review details before publishing.</p>
+          <div class="output-block">
+            <h4>Call To Action</h4>
+            <textarea id="ctaOutput" class="editable-output" rows="5"></textarea>
           </div>
         </section>
-      </div>
-    </section>
 
-    <section class="features-section" id="features">
-      <div class="section-heading centered">
-        <span class="eyebrow">ONE WORKSPACE, MORE POSSIBILITIES</span>
-        <h2>Everything you need to get started</h2>
-        <p>Useful content tools designed to help local businesses communicate clearly.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon purple">✧</div>
-          <h3>Website copy</h3>
-          <p>Create homepage, About Us, Services and Contact page drafts.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon blue">⌕</div>
-          <h3>SEO essentials</h3>
-          <p>Draft page titles, meta descriptions and relevant keywords.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon pink">♡</div>
-          <h3>Social media</h3>
-          <p>Get caption ideas, promotional copy and hashtag suggestions.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon green">☷</div>
-          <h3>FAQ builder</h3>
-          <p>Prepare helpful questions and answers for your customers.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon orange">文</div>
-          <h3>Two languages</h3>
-          <p>Create drafts in English or Hindi for your audience.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon violet">↗</div>
-          <h3>Easy export</h3>
-          <p>Copy, edit and download your content whenever you need it.</p>
-        </article>
-      </div>
-    </section>
+        <section class="output-panel hidden" id="seoPanel">
+          <div class="output-block">
+            <h4>SEO Page Title</h4>
+            <textarea id="seoTitle" class="editable-output" rows="2"></textarea>
+          </div>
+          <div class="output-block">
+            <h4>Meta Description</h4>
+            <textarea id="seoDescription" class="editable-output" rows="3"></textarea>
+          </div>
+          <div class="output-block">
+            <h4>SEO Keywords</h4>
+            <textarea id="seoKeywords" class="editable-output" rows="3"></textarea>
+          </div>
+          <div class="output-block">
+            <h4>Suggested URL Slug</h4>
+            <textarea id="seoSlug" class="editable-output" rows="2"></textarea>
+          </div>
+          <div class="output-block">
+            <h4>Local SEO Suggestions</h4>
+            <textarea id="seoLocal" class="editable-output" rows="6"></textarea>
+          </div>
+        </section>
 
-    <section class="history-section" id="history">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span>
-          <h2>Recent generations</h2>
-          <p>Your saved drafts stay in this browser.</p>
+        <section class="output-panel hidden" id="socialPanel">
+          <div class="output-block">
+            <h4>Instagram Caption</h4>
+            <textarea id="instagramOutput" class="editable-output" rows="6"></textarea>
+          </div>
+          <div class="output-block">
+            <h4>Facebook Post</h4>
+            <textarea id="facebookOutput" class="editable-output" rows="6"></textarea>
+          </div>
+          <div class="output-block">
+            <h4>LinkedIn Post</h4>
+            <textarea id="linkedinOutput" class="editable-output" rows="6"></textarea>
+          </div>
+          <div class="output-block">
+            <h4>Hashtags</h4>
+            <textarea id="hashtagsOutput" class="editable-output" rows="3"></textarea>
+          </div>
+        </section>
+
+        <div class="export-area">
+          <button type="button" class="btn primary" id="downloadBtn">⬇ Download Full Report</button>
+          <button type="button" class="btn secondary" id="copyAllBtn">📋 Copy Everything</button>
         </div>
-        <button class="button button-soft" id="clearHistory" type="button">Clear history</button>
-      </div>
-      <div class="history-list" id="historyList">
-        <div class="history-empty">Your recent generations will appear here.</div>
+        <p id="copyStatus" class="status" aria-live="polite"></p>
       </div>
     </section>
-  </main>
+  </section>
 
-  <footer class="footer">
-    <a class="brand footer-brand" href="#top"><span class="brand-mark">✦</span><span>CopyCraft <b>AI</b></span></a>
-    <p>Prompt Engineering Project · Future Interns · Task 1</p>
-    <span>Made to help small businesses find their words.</span>
-  </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section class="features">
+    <div class="feature-card"><span>✦</span><h3>Smart Content</h3><p>Business-specific website copy and marketing ideas.</p></div>
+    <div class="feature-card"><span>⌕</span><h3>SEO Ready</h3><p>Titles, descriptions and keyword suggestions.</p></div>
+    <div class="feature-card"><span>↗</span><h3>Social Growth</h3><p>Platform-specific posts and hashtags.</p></div>
+    <div class="feature-card"><span>↓</span><h3>Easy Export</h3><p>Copy, edit and download your content.</p></div>
+  </section>
+</main>
+
+<footer>
+  <h3>CopyCraft <span>AI.</span></h3>
+  <p>Smart Content Creation for Every Business.</p>
+  <p>Future Interns | Prompt Engineering Internship | Task 1</p>
+  <small>© 2026 CopyCraft AI. Created for educational use.</small>
+</footer>
 
 <script>
-(() => {
-  'use strict';
+const $ = id => document.getElementById(id);
 
-  const $ = id => document.getElementById(id);
-  const STORAGE_KEY = 'copycraft-ai-history-v2';
-  let currentResults = [];
-  let activeTab = '';
-  let historyItems = loadHistory();
+let activeTab = "website";
+let generated = false;
 
-  function loadHistory() {
-    try {
-      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      return Array.isArray(data) ? data : [];
-    } catch {
-      return [];
-    }
-  }
+const outputIds = {
+  website: ["homeOutput", "aboutOutput", "servicesOutput", "ctaOutput"],
+  seo: ["seoTitle", "seoDescription", "seoKeywords", "seoSlug", "seoLocal"],
+  social: ["instagramOutput", "facebookOutput", "linkedinOutput", "hashtagsOutput"]
+};
 
-  function saveHistory() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(historyItems.slice(0, 8)));
-    } catch {
-      showToast('Browser storage is unavailable. You can still download your drafts.');
-    }
-  }
+function slugify(text) {
+  return text.toLowerCase().trim()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, ch => ({
-      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-    }[ch]));
-  }
+function titleCase(text) {
+  return text.replace(/\b\w/g, c => c.toUpperCase());
+}
 
-  function getData() {
-    return {
-      name: $('business').value.trim(),
-      category: $('category').value,
-      location: $('location').value.trim(),
-      services: $('services').value.split(',').map(s => s.trim()).filter(Boolean),
-      audience: $('audience').value.trim(),
-      tone: $('tone').value,
-      language: $('language').value,
-      goal: $('goal').value,
-      type: $('contentType').value
-    };
-  }
+function getData() {
+  return {
+    name: $("business").value.trim(),
+    tagline: $("tagline").value.trim(),
+    category: $("category").value,
+    services: $("services").value.split(",").map(s => s.trim()).filter(Boolean),
+    location: $("location").value.trim(),
+    audience: $("audience").value.trim(),
+    tone: $("tone").value,
+    goal: $("goal").value,
+    language: $("language").value
+  };
+}
 
-  function isHindi(d) {
-    return d.language === 'Hindi';
-  }
+function loadSample() {
+  $("business").value = "Green Harvest Farms";
+  $("tagline").value = "Growing a greener tomorrow";
+  $("category").value = "Agriculture & Farming";
+  $("services").value = "Organic vegetables, Quality seeds, Farm consultation, Sustainable farming";
+  $("location").value = "Bhopal, Madhya Pradesh";
+  $("audience").value = "Farmers, agricultural businesses and health-conscious families";
+  $("tone").value = "Professional and Friendly";
+  $("goal").value = "Increase customer enquiries";
+  $("language").value = "English";
+  $("formStatus").textContent = "Sample agriculture business loaded. Click Generate to create content.";
+}
 
-  function intro(d) {
-    if (isHindi(d)) {
-      return `${d.location} में ${d.name} में आपका स्वागत है। हम ${d.audience} के लिए ${d.services.join(', ')} जैसी सेवाएँ उपलब्ध कराने का प्रयास करते हैं। हमारा उद्देश्य आपकी आवश्यकताओं को समझना और एक सहज अनुभव देना है।`;
-    }
-    return `Welcome to ${d.name}, a ${d.category.toLowerCase()} in ${d.location}. We offer ${d.services.join(', ')} for ${d.audience}. Our focus is on understanding your needs and making every interaction welcoming and convenient.`;
-  }
+function makeContent(d) {
+  const services = d.services.join(", ");
+  const list = d.services.map((s, i) => `${i + 1}. ${s}\n\nExplore our ${s.toLowerCase()} offering at ${d.name}. Contact us to learn more about how it can meet your needs.`).join("\n\n");
 
-  function makeWebsite(d) {
-    const services = d.services.map((s,i) =>
-      `${i+1}. ${s}\nDiscover our ${s.toLowerCase()} offering at ${d.name}. Contact us to learn more about the options available and find out whether this service is right for you.`
-    ).join('\n\n');
+  const hi = d.language === "Hindi";
+  const welcome = hi ? "आपका स्वागत है" : "Welcome to";
+  const discover = hi ? "आज ही हमसे संपर्क करें और हमारी सेवाओं के बारे में जानें।" : `Discover our services and connect with ${d.name} today.`;
+  const audience = hi ? "हम अपने ग्राहकों की आवश्यकताओं को समझने और उपयोगी समाधान प्रदान करने पर ध्यान देते हैं।" : `We focus on understanding the needs of ${d.audience} and providing a helpful, welcoming experience.`;
 
-    if (isHindi(d)) {
-      return [
-        ['Homepage', `${d.name}\n${d.category} | ${d.location}\n\nआपकी ज़रूरतों के लिए एक सहज अनुभव\n\n${intro(d)}\n\nहमारी सेवाएँ\n${d.services.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nआज ही हमसे संपर्क करें और हमारी सेवाओं के बारे में जानें।`],
-        ['About Us', `${d.name} के बारे में\n\n${intro(d)}\n\nहमारा उद्देश्य: ${d.goal}। हम स्पष्ट जानकारी और ग्राहक-केंद्रित सेवा देने पर ध्यान देते हैं।`],
-        ['Services', `${d.name} की सेवाएँ\n\n${d.services.map((s,i)=>`${i+1}. ${s}\nहमारी ${s} सेवा के बारे में अधिक जानकारी के लिए हमसे संपर्क करें।`).join('\n\n')}\n\nस्थान: ${d.location}`],
-        ['Contact', `आइए, बातचीत शुरू करें\n\n${d.name}\nस्थान: ${d.location}\n\nहमारी सेवाओं के बारे में पूछताछ करने या उपलब्धता जानने के लिए हमसे संपर्क करें।`]
-      ];
-    }
+  const homepage = `${d.name}\n${d.tagline || d.category}\n${d.location}\n\n${d.name} – Your Trusted ${d.category} Partner\n\n${welcome} ${d.name}!\n${d.name} is a ${d.category.toLowerCase()} business serving customers in ${d.location}. ${audience}\n\nWHAT WE OFFER\n${services}\n\nWHY CONNECT WITH US?\n• Customer-focused approach\n• Helpful information and service\n• Solutions designed around customer needs\n• Serving ${d.location}\n\nOUR GOAL\n${d.goal}.\n\n${discover}`;
 
-    return [
-      ['Homepage', `${d.name}\n${d.category} | ${d.location}\n\nA better experience, built around you.\n\n${intro(d)}\n\nWHAT WE OFFER\n${d.services.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nWHY CONNECT WITH US?\n• A welcoming, customer-focused approach.\n• Clear information about available services.\n• A convenient local option in ${d.location}.\n\nReady to take the next step? Get in touch with ${d.name} today.`],
-      ['About Us', `ABOUT ${d.name.toUpperCase()}\n\n${intro(d)}\n\nOUR APPROACH\nWe believe good service begins with listening. We aim to understand what matters to our customers and provide clear, helpful information at every step.\n\nOUR GOAL\n${d.goal}.`],
-      ['Services', `EXPLORE OUR SERVICES\n\nAt ${d.name}, we offer options for ${d.audience}.\n\n${services}\n\nFor details about availability and the right option for your needs, contact our team in ${d.location}.`],
-      ['Contact', `LET'S TALK\n\nInterested in ${d.name}? We would be happy to hear from you.\n\nLocation: ${d.location}\nBusiness: ${d.name}\n\nContact us to ask about our services, availability or next steps. We look forward to connecting with you.`]
-    ];
-  }
+  const about = `ABOUT ${d.name.toUpperCase()}\n\n${d.name} is a ${d.category.toLowerCase()} business located in ${d.location}.\n\n${audience}\n\nOur offerings include ${services}.\n\nOur focus is on providing clear information, a positive customer experience and services that meet real customer needs.\n\n${d.tagline || "We look forward to connecting with you."}`;
 
-  function makeSEO(d) {
-    const kws = [...new Set([d.category, ...d.services, d.location, d.name])];
-    return [
-      ['SEO Title', `${d.name} | ${d.category} in ${d.location}`],
-      ['Meta Description', `Discover ${d.name} in ${d.location}. Explore ${d.services.slice(0,3).join(', ')} and learn more about services for ${d.audience}. Contact us today.`],
-      ['Suggested Keywords', kws.map(k=>`• ${k}`).join('\n')],
-      ['Local SEO Ideas', `• Add your accurate business address and contact details.\n• Create a separate page for each key service.\n• Use genuine local photos and descriptive alt text.\n• Keep your business information consistent across directories.\n• Ask real customers for honest reviews; never publish invented testimonials.`]
-    ];
-  }
+  const serviceContent = `OUR PRODUCTS AND SERVICES\n${d.name}\n\nWe offer the following products and services for ${d.audience}:\n\n${list}\n\nFor further details, please contact ${d.name} in ${d.location}.`;
 
-  function makeSocial(d) {
-    const first = d.services[0] || d.category;
-    return [
-      ['Instagram Caption', `A little more of what you love. ✨\n\nDiscover ${d.name} in ${d.location} and explore ${d.services.slice(0,3).join(', ')}. We're here for ${d.audience}.\n\nSend us a message to learn more!\n\n#${d.name.replace(/[^a-z0-9]/gi,'')} #${d.location.replace(/[^a-z0-9]/gi,'')} #${d.category.replace(/[^a-z0-9]/gi,'')} #LocalBusiness`],
-      ['Promotional Post', `LOOKING FOR ${first.toUpperCase()}?\n\nGet to know ${d.name}, your local ${d.category.toLowerCase()} in ${d.location}. Explore our services and contact us to find out more.\n\nYour next step starts with a conversation. Message us today!`],
-      ['Short Caption Ideas', `1. Your needs, our focus. Discover ${d.name}.\n2. Local service, a welcoming experience. Find us in ${d.location}.\n3. Curious about ${first.toLowerCase()}? Let's talk!`],
-      ['Hashtag Ideas', `#${d.name.replace(/[^a-z0-9]/gi,'')} #${d.location.replace(/[^a-z0-9]/gi,'')} #${d.category.replace(/[^a-z0-9]/gi,'')} #SupportLocal #SmallBusiness #ExploreLocal`]
-    ];
-  }
+  const cta = `READY TO GET STARTED?\n\nExplore what ${d.name} has to offer.\n\nInterested in our ${d.category.toLowerCase()} services?\nContact our team in ${d.location} today.\n\nMAIN GOAL: ${d.goal}.\n\nGet in touch and take your next step!`;
 
-  function makeFAQ(d) {
-    return [['Frequently Asked Questions', `Q1. Where is ${d.name} located?\nA. We are based in ${d.location}. Please contact us for precise directions.\n\nQ2. What services do you offer?\nA. Our listed services include ${d.services.join(', ')}. Contact us for further details.\n\nQ3. Who are your services designed for?\nA. We aim to serve ${d.audience}.\n\nQ4. How can I enquire about a service?\nA. Get in touch with ${d.name} to ask questions and discuss your requirements.\n\nQ5. How can I learn about availability and pricing?\nA. Please contact the business directly for current availability and pricing information.`]];
-  }
+  const keywords = [
+    d.category.toLowerCase(), ...d.services.map(s => s.toLowerCase()),
+    d.location.toLowerCase(), d.name.toLowerCase(),
+    `${d.category.toLowerCase()} in ${d.location.toLowerCase()}`,
+    `best ${d.category.toLowerCase()} ${d.location.toLowerCase()}`
+  ];
 
-  function makePrompt(d) {
-    return [['Structured AI Prompt', `ROLE\nAct as a professional website copywriter and SEO content specialist.\n\nBUSINESS DETAILS\nBusiness name: ${d.name}\nCategory: ${d.category}\nLocation: ${d.location}\nServices: ${d.services.join(', ')}\nTarget audience: ${d.audience}\nWriting tone: ${d.tone}\nLanguage: ${d.language}\nMain goal: ${d.goal}\n\nTASK\nCreate useful, customer-focused content for this business. Include homepage, About Us, service descriptions, contact copy, SEO title, meta description, social media captions and FAQs.\n\nQUALITY RULES\n• Write in ${d.language} using a ${d.tone.toLowerCase()} tone.\n• Keep the needs of ${d.audience} in mind.\n• Use clear headings and easy-to-read language.\n• Do not invent prices, awards, reviews, qualifications, guarantees, opening hours or contact details.\n• If information is missing, use a clear placeholder or ask for it.\n• Keep the content aligned with the goal: ${d.goal}.\n\nReturn each content section separately with a clear heading.`]];
-  }
+  const seoTitle = `${d.name} | ${d.category} in ${d.location}`.slice(0, 65);
+  const seoDescription = `Discover ${d.name}, offering ${services} in ${d.location}. Explore our ${d.category.toLowerCase()} services and get in touch today.`.slice(0, 160);
+  const local = `1. Add your business to Google Business Profile.\n2. Keep your business name, address and contact details consistent.\n3. Use location-specific keywords on your website.\n4. Add genuine customer reviews with permission.\n5. Add accurate business hours and contact information.\n6. Publish useful local content about ${d.category.toLowerCase()}.\n7. Make your website mobile-friendly.\n\nSuggested location phrase: ${d.category} in ${d.location}.`;
 
-  function buildSections(d) {
-    if (d.type === 'website') return makeWebsite(d);
-    if (d.type === 'seo') return makeSEO(d);
-    if (d.type === 'social') return makeSocial(d);
-    if (d.type === 'faq') return makeFAQ(d);
-    if (d.type === 'prompt') return makePrompt(d);
-    return [...makeWebsite(d), ...makeSEO(d), ...makeSocial(d), ...makeFAQ(d), ...makePrompt(d)];
-  }
+  const instagram = `✨ Discover ${d.name}!\n\n${d.tagline || `Your local ${d.category.toLowerCase()} destination.`}\n\nWe offer ${services}.\n\n📍 ${d.location}\n💬 Contact us to know more!\n\n${keywords.slice(0, 4).map(k => "#" + slugify(k).replace(/-/g, "")).join(" ")}`;
 
-  function renderResults(sections, name) {
-    currentResults = sections.map(([title,content]) => ({title,content}));
-    activeTab = currentResults[0]?.title || '';
-    $('resultBusiness').textContent = name;
+  const facebook = `Looking for ${d.category.toLowerCase()} services in ${d.location}?\n\n${d.name} is here to help!\n\nExplore our offerings: ${services}.\n\nConnect with us to learn more. We look forward to hearing from you!`;
 
-    $('resultTabs').innerHTML = currentResults.map((item,i)=>
-      `<button class="result-tab ${i===0?'active':''}" type="button" role="tab" aria-selected="${i===0}" data-index="${i}">${escapeHTML(item.title)}</button>`
-    ).join('');
+  const linkedin = `${d.name} | ${d.category}\n\nWe are focused on serving ${d.audience} in ${d.location}.\n\nOur offerings include ${services}.\n\nOur business goal is to ${d.goal.toLowerCase()}. We welcome opportunities to connect with customers and partners.`;
 
-    $('resultPanels').innerHTML = currentResults.map((item,i)=>
-      `<section class="result-panel ${i===0?'active':''}" data-panel="${i}">
-        <div class="result-panel-head">
-          <h4>${escapeHTML(item.title)}</h4>
-          <button class="button button-soft button-small copy-one" data-index="${i}" type="button">Copy section</button>
-        </div>
-        <div class="editable-output" contenteditable="true" role="textbox" aria-label="Editable ${escapeHTML(item.title)} content" data-edit="${i}" spellcheck="true">${escapeHTML(item.content)}</div>
-      </section>`
-    ).join('');
+  return {
+    homepage, about, serviceContent, cta, seoTitle, seoDescription,
+    keywords: keywords.join(", "), slug: slugify(d.name + "-" + d.location),
+    local, instagram, facebook, linkedin,
+    hashtags: keywords.map(k => "#" + slugify(k).replace(/-/g, "")).join(" ")
+  };
+}
 
-    $('emptyState').classList.add('hidden');
-    $('resultsContent').classList.remove('hidden');
-  }
+function generateAll() {
+  if (!$("businessForm").reportValidity()) return;
 
-  function syncEdits() {
-    document.querySelectorAll('[data-edit]').forEach(el => {
-      const i = Number(el.dataset.edit);
-      if (currentResults[i]) currentResults[i].content = el.innerText;
-    });
-  }
+  const d = getData();
+  const result = makeContent(d);
 
-  function showToast(message) {
-    const toast = $('toast');
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(showToast.timer);
-    showToast.timer = setTimeout(() => toast.classList.remove('show'), 2600);
-  }
+  $("homeOutput").value = result.homepage;
+  $("aboutOutput").value = result.about;
+  $("servicesOutput").value = result.serviceContent;
+  $("ctaOutput").value = result.cta;
+  $("seoTitle").value = result.seoTitle;
+  $("seoDescription").value = result.seoDescription;
+  $("seoKeywords").value = result.keywords;
+  $("seoSlug").value = result.slug;
+  $("seoLocal").value = result.local;
+  $("instagramOutput").value = result.instagram;
+  $("facebookOutput").value = result.facebook;
+  $("linkedinOutput").value = result.linkedin;
+  $("hashtagsOutput").value = result.hashtags;
 
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('Copied to clipboard!');
-    } catch {
-      const area = document.createElement('textarea');
-      area.value = text;
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand('copy');
-      area.remove();
-      showToast(ok ? 'Copied to clipboard!' : 'Copy was unavailable. Select the text and copy it manually.');
-    }
-  }
+  generated = true;
+  $("emptyState").classList.add("hidden");
+  $("results").classList.remove("hidden");
+  $("formStatus").textContent = "✓ Your complete content pack is ready!";
+  $("copyStatus").textContent = "";
+  switchTab("website");
+}
 
-  function reportText() {
-    syncEdits();
-    return `COPYCRAFT AI — CONTENT REPORT
-Business: ${$('resultBusiness').textContent}
-Generated: ${new Date().toLocaleString()}
-
-${currentResults.map(x=>`${x.title.toUpperCase()}\n${x.content}`).join('\n\n'+'—'.repeat(24)+'\n\n')}
-
-Note: Review all details before publishing.`;
-  }
-
-  function downloadReport() {
-    if (!currentResults.length) return;
-    const blob = new Blob([reportText()], {type:'text/plain;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'CopyCraft_AI_Content_Report.txt';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast('Your report download has started.');
-  }
-
-  function renderHistory() {
-    const host = $('historyList');
-    if (!historyItems.length) {
-      host.innerHTML = '<div class="history-empty">Your recent generations will appear here.</div>';
-      return;
-    }
-
-    host.innerHTML = historyItems.map((item,i)=>
-      `<article class="history-item">
-        <div class="history-symbol">✦</div>
-        <div class="history-info">
-          <strong>${escapeHTML(item.name)}</strong>
-          <span>${escapeHTML(item.category)} · ${escapeHTML(item.date)} · ${item.count} sections</span>
-        </div>
-        <button class="button button-soft button-small history-open" data-index="${i}" type="button">Open draft</button>
-      </article>`
-    ).join('');
-  }
-
-  $('businessForm').addEventListener('submit', event => {
-    event.preventDefault();
-    const d = getData();
-
-    if (!d.name || !d.location || !d.services.length || !d.audience) {
-      $('formStatus').textContent = 'Please complete all required fields.';
-      return;
-    }
-
-    const sections = buildSections(d);
-    renderResults(sections, d.name);
-    $('formStatus').textContent = 'Your content drafts are ready. You can edit each section.';
-
-    historyItems.unshift({
-      name:d.name,
-      category:d.category,
-      date:new Date().toLocaleDateString(),
-      count:sections.length,
-      sections
-    });
-    historyItems = historyItems.slice(0,8);
-    saveHistory();
-    renderHistory();
-    $('resultsContent').scrollIntoView({behavior:'smooth',block:'nearest'});
+function switchTab(tab) {
+  activeTab = tab;
+  ["website", "seo", "social"].forEach(name => {
+    $(name + "Panel").classList.toggle("hidden", name !== tab);
   });
-
-  $('loadSample').addEventListener('click', () => {
-    $('business').value = 'Glow & Grace Beauty Studio';
-    $('category').value = 'Beauty Salon';
-    $('location').value = 'Bhopal';
-    $('services').value = 'Hair styling, facials, makeup, skincare';
-    $('audience').value = 'Women looking for beauty and salon services';
-    $('tone').value = 'Elegant and premium';
-    $('language').value = 'English';
-    $('goal').value = 'Increase bookings';
-    $('contentType').value = 'all';
-    $('formStatus').textContent = 'Sample business details loaded. Click Generate content when ready.';
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tab);
   });
+  $("outputLabel").textContent = {
+    website: "WEBSITE CONTENT",
+    seo: "SEO ESSENTIALS",
+    social: "SOCIAL MEDIA CONTENT"
+  }[tab];
+}
 
-  $('resetForm').addEventListener('click', () => {
-    $('businessForm').reset();
-    $('formStatus').textContent = 'Form reset. Your previous saved history is still available.';
-  });
-
-  $('resultTabs').addEventListener('click', event => {
-    const btn = event.target.closest('[data-index]');
-    if (!btn) return;
-    syncEdits();
-    const i = Number(btn.dataset.index);
-    activeTab = currentResults[i]?.title || '';
-
-    document.querySelectorAll('.result-tab').forEach((b,j) => {
-      b.classList.toggle('active',j===i);
-      b.setAttribute('aria-selected',String(j===i));
-    });
-    document.querySelectorAll('.result-panel').forEach((p,j) =>
-      p.classList.toggle('active',j===i)
-    );
-  });
-
-  $('resultPanels').addEventListener('click', event => {
-    const btn = event.target.closest('.copy-one');
-    if (!btn) return;
-    syncEdits();
-    copyText(currentResults[Number(btn.dataset.index)].content);
-  });
-
-  $('copyAll').addEventListener('click', () => {
-    if (currentResults.length) copyText(reportText());
-  });
-
-  $('downloadReport').addEventListener('click', downloadReport);
-
-  $('historyList').addEventListener('click', event => {
-    const btn = event.target.closest('.history-open');
-    if (!btn) return;
-    const item = historyItems[Number(btn.dataset.index)];
-    if (!item) return;
-    renderResults(item.sections,item.name);
-    $('resultsContent').scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
-
-  $('clearHistory').addEventListener('click', () => {
-    historyItems = [];
-    saveHistory();
-    renderHistory();
-    showToast('Generation history cleared.');
-  });
-
-  $('themeToggle').addEventListener('click', () => {
-    document.body.classList.toggle('dark-theme');
-    const dark = document.body.classList.contains('dark-theme');
-    $('themeToggle').textContent = dark ? '☀' : '◐';
-    try {
-      localStorage.setItem('copycraft-theme',dark?'dark':'light');
-    } catch {}
-  });
-
+async function copyText(text) {
   try {
-    if (localStorage.getItem('copycraft-theme') === 'dark') {
-      document.body.classList.add('dark-theme');
-      $('themeToggle').textContent = '☀';
-    }
-  } catch {}
+    await navigator.clipboard.writeText(text);
+    $("copyStatus").textContent = "✓ Copied successfully!";
+  } catch (e) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    $("copyStatus").textContent = ok ? "✓ Copied successfully!" : "Please select and copy the text manually.";
+  }
+}
 
-  renderHistory();
-})();
+function getSectionText(tab) {
+  return outputIds[tab].map(id => {
+    const heading = document.querySelector(`#${id}`).closest(".output-block").querySelector("h4").textContent;
+    return heading + "\n\n" + $(id).value;
+  }).join("\n\n-------------------\n\n");
+}
+
+function copyActive() {
+  if (!generated) return;
+  copyText(getSectionText(activeTab));
+}
+
+function copyEverything() {
+  if (!generated) return;
+  const all = Object.keys(outputIds).map(tab =>
+    tab.toUpperCase() + "\n\n" + getSectionText(tab)
+  ).join("\n\n========================\n\n");
+  copyText(all);
+}
+
+function downloadReport() {
+  if (!generated) return;
+  const report = "COPYCRAFT AI - COMPLETE CONTENT REPORT\n\n" +
+    Object.keys(outputIds).map(tab =>
+      tab.toUpperCase() + "\n\n" + getSectionText(tab)
+    ).join("\n\n========================\n\n");
+
+  const blob = new Blob([report], {type: "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "CopyCraft_AI_Content_Report.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  $("copyStatus").textContent = "✓ Report download started.";
+}
+
+function resetAll() {
+  $("businessForm").reset();
+  generated = false;
+  $("results").classList.add("hidden");
+  $("emptyState").classList.remove("hidden");
+  $("formStatus").textContent = "Form reset successfully.";
+  $("copyStatus").textContent = "";
+}
+
+$("businessForm").addEventListener("submit", event => {
+  event.preventDefault();
+  generateAll();
+});
+
+$("sampleBtn").addEventListener("click", loadSample);
+$("resetBtn").addEventListener("click", resetAll);
+$("copyActiveBtn").addEventListener("click", copyActive);
+$("copyAllBtn").addEventListener("click", copyEverything);
+$("downloadBtn").addEventListener("click", downloadReport);
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+$("themeBtn").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  $("themeBtn").textContent = document.body.classList.contains("dark") ? "☀️ Theme" : "🌙 Theme";
+});
 </script>
 </body>
 </html>
