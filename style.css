@@ -1,4 +1,5 @@
 
+
 :root {
   --primary: #5b4be8;
   --accent: #8b5cf6;
@@ -403,6 +404,7 @@ textarea {
   border-top: 1px solid var(--border);
 }
 
+/* Feature cards */
 .features {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -416,6 +418,22 @@ textarea {
   border-radius: 15px;
   padding: 22px;
   box-shadow: var(--shadow);
+
+  /* Interactive styling */
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease,
+              border-color .25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(91, 75, 232, .13);
+  border-color: var(--accent);
+}
+
+.feature-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .feature-card > span {
@@ -431,6 +449,24 @@ textarea {
 .feature-card p {
   color: var(--muted);
   font-size: .85rem;
+}
+
+/* Feature card action labels */
+.feature-card small {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--primary);
+  transition: color .2s ease;
+}
+
+.feature-card:hover small {
+  color: var(--accent);
+}
+
+body.dark .feature-card small {
+  color: #c5baff;
 }
 
 footer {
@@ -573,5 +609,3 @@ body.dark textarea:focus {
     grid-template-columns: 1fr;
   }
 }
-
-
