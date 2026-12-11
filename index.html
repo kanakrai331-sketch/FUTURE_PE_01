@@ -244,6 +244,9 @@
 </footer>
 
 <script>
+
+const API_URL = "https://copycraft-ai-api.kanakrai331.workers.dev/";
+
 const $ = id => document.getElementById(id);
 
 let activeTab = "website";
@@ -260,16 +263,12 @@ function slugify(text) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-function titleCase(text) {
-  return text.replace(/\b\w/g, c => c.toUpperCase());
-}
-
 function getData() {
   return {
     name: $("business").value.trim(),
     tagline: $("tagline").value.trim(),
     category: $("category").value,
-    services: $("services").value.split(",").map(s => s.trim()).filter(Boolean),
+    services: $("services").value.split(",").map(s => s.trim()).filter(Boolean).join(", "),
     location: $("location").value.trim(),
     audience: $("audience").value.trim(),
     tone: $("tone").value,
@@ -288,87 +287,89 @@ function loadSample() {
   $("tone").value = "Professional and Friendly";
   $("goal").value = "Increase customer enquiries";
   $("language").value = "English";
-  $("formStatus").textContent = "Sample agriculture business loaded. Click Generate to create content.";
+  $("formStatus").textContent = "Sample business loaded. Click Generate.";
 }
 
-function makeContent(d) {
-  const services = d.services.join(", ");
-  const list = d.services.map((s, i) => `${i + 1}. ${s}\n\nExplore our ${s.toLowerCase()} offering at ${d.name}. Contact us to learn more about how it can meet your needs.`).join("\n\n");
-
-  const hi = d.language === "Hindi";
-  const welcome = hi ? "आपका स्वागत है" : "Welcome to";
-  const discover = hi ? "आज ही हमसे संपर्क करें और हमारी सेवाओं के बारे में जानें।" : `Discover our services and connect with ${d.name} today.`;
-  const audience = hi ? "हम अपने ग्राहकों की आवश्यकताओं को समझने और उपयोगी समाधान प्रदान करने पर ध्यान देते हैं।" : `We focus on understanding the needs of ${d.audience} and providing a helpful, welcoming experience.`;
-
-  const homepage = `${d.name}\n${d.tagline || d.category}\n${d.location}\n\n${d.name} – Your Trusted ${d.category} Partner\n\n${welcome} ${d.name}!\n${d.name} is a ${d.category.toLowerCase()} business serving customers in ${d.location}. ${audience}\n\nWHAT WE OFFER\n${services}\n\nWHY CONNECT WITH US?\n• Customer-focused approach\n• Helpful information and service\n• Solutions designed around customer needs\n• Serving ${d.location}\n\nOUR GOAL\n${d.goal}.\n\n${discover}`;
-
-  const about = `ABOUT ${d.name.toUpperCase()}\n\n${d.name} is a ${d.category.toLowerCase()} business located in ${d.location}.\n\n${audience}\n\nOur offerings include ${services}.\n\nOur focus is on providing clear information, a positive customer experience and services that meet real customer needs.\n\n${d.tagline || "We look forward to connecting with you."}`;
-
-  const serviceContent = `OUR PRODUCTS AND SERVICES\n${d.name}\n\nWe offer the following products and services for ${d.audience}:\n\n${list}\n\nFor further details, please contact ${d.name} in ${d.location}.`;
-
-  const cta = `READY TO GET STARTED?\n\nExplore what ${d.name} has to offer.\n\nInterested in our ${d.category.toLowerCase()} services?\nContact our team in ${d.location} today.\n\nMAIN GOAL: ${d.goal}.\n\nGet in touch and take your next step!`;
-
-  const keywords = [
-    d.category.toLowerCase(), ...d.services.map(s => s.toLowerCase()),
-    d.location.toLowerCase(), d.name.toLowerCase(),
-    `${d.category.toLowerCase()} in ${d.location.toLowerCase()}`,
-    `best ${d.category.toLowerCase()} ${d.location.toLowerCase()}`
-  ];
-
-  const seoTitle = `${d.name} | ${d.category} in ${d.location}`.slice(0, 65);
-  const seoDescription = `Discover ${d.name}, offering ${services} in ${d.location}. Explore our ${d.category.toLowerCase()} services and get in touch today.`.slice(0, 160);
-  const local = `1. Add your business to Google Business Profile.\n2. Keep your business name, address and contact details consistent.\n3. Use location-specific keywords on your website.\n4. Add genuine customer reviews with permission.\n5. Add accurate business hours and contact information.\n6. Publish useful local content about ${d.category.toLowerCase()}.\n7. Make your website mobile-friendly.\n\nSuggested location phrase: ${d.category} in ${d.location}.`;
-
-  const instagram = `✨ Discover ${d.name}!\n\n${d.tagline || `Your local ${d.category.toLowerCase()} destination.`}\n\nWe offer ${services}.\n\n📍 ${d.location}\n💬 Contact us to know more!\n\n${keywords.slice(0, 4).map(k => "#" + slugify(k).replace(/-/g, "")).join(" ")}`;
-
-  const facebook = `Looking for ${d.category.toLowerCase()} services in ${d.location}?\n\n${d.name} is here to help!\n\nExplore our offerings: ${services}.\n\nConnect with us to learn more. We look forward to hearing from you!`;
-
-  const linkedin = `${d.name} | ${d.category}\n\nWe are focused on serving ${d.audience} in ${d.location}.\n\nOur offerings include ${services}.\n\nOur business goal is to ${d.goal.toLowerCase()}. We welcome opportunities to connect with customers and partners.`;
-
-  return {
-    homepage, about, serviceContent, cta, seoTitle, seoDescription,
-    keywords: keywords.join(", "), slug: slugify(d.name + "-" + d.location),
-    local, instagram, facebook, linkedin,
-    hashtags: keywords.map(k => "#" + slugify(k).replace(/-/g, "")).join(" ")
-  };
-}
-
-function generateAll() {
+async function generateAll() {
   if (!$("businessForm").reportValidity()) return;
 
-  const d = getData();
-  const result = makeContent(d);
+  const button = document.querySelector(".generate-btn");
+  const originalText = button.textContent;
 
-  $("homeOutput").value = result.homepage;
-  $("aboutOutput").value = result.about;
-  $("servicesOutput").value = result.serviceContent;
-  $("ctaOutput").value = result.cta;
-  $("seoTitle").value = result.seoTitle;
-  $("seoDescription").value = result.seoDescription;
-  $("seoKeywords").value = result.keywords;
-  $("seoSlug").value = result.slug;
-  $("seoLocal").value = result.local;
-  $("instagramOutput").value = result.instagram;
-  $("facebookOutput").value = result.facebook;
-  $("linkedinOutput").value = result.linkedin;
-  $("hashtagsOutput").value = result.hashtags;
-
-  generated = true;
-  $("emptyState").classList.add("hidden");
-  $("results").classList.remove("hidden");
-  $("formStatus").textContent = "✓ Your complete content pack is ready!";
+  button.disabled = true;
+  button.textContent = "✨ Generating with AI...";
+  $("formStatus").textContent = "Please wait. AI is creating your content...";
   $("copyStatus").textContent = "";
-  switchTab("website");
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(getData())
+    });
+
+    const raw = await response.text();
+    let result;
+
+    try {
+      result = JSON.parse(raw);
+    } catch {
+      throw new Error("Invalid response from Cloudflare Worker.");
+    }
+
+    if (!response.ok || result.error) {
+      throw new Error(result.error || "API request failed: " + response.status);
+    }
+
+    // Fill Website Copy
+    $("homeOutput").value = result.homepage || "";
+    $("aboutOutput").value = result.about || "";
+    $("servicesOutput").value = result.serviceContent || "";
+    $("ctaOutput").value = result.cta || "";
+
+    // Fill SEO Essentials
+    $("seoTitle").value = result.seoTitle || "";
+    $("seoDescription").value = result.seoDescription || "";
+    $("seoKeywords").value = result.keywords || "";
+    $("seoSlug").value = result.slug || "";
+    $("seoLocal").value = result.local || "";
+
+    // Fill Social Media
+    $("instagramOutput").value = result.instagram || "";
+    $("facebookOutput").value = result.facebook || "";
+    $("linkedinOutput").value = result.linkedin || "";
+    $("hashtagsOutput").value = result.hashtags || "";
+
+    generated = true;
+
+    $("emptyState").classList.add("hidden");
+    $("results").classList.remove("hidden");
+
+    $("formStatus").textContent = "✓ AI-generated content is ready!";
+    switchTab("website");
+
+  } catch (error) {
+    console.error("CopyCraft AI Error:", error);
+    $("formStatus").textContent = "Generation failed: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
 }
 
 function switchTab(tab) {
   activeTab = tab;
+
   ["website", "seo", "social"].forEach(name => {
     $(name + "Panel").classList.toggle("hidden", name !== tab);
   });
+
   document.querySelectorAll(".tab").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.tab === tab);
   });
+
   $("outputLabel").textContent = {
     website: "WEBSITE CONTENT",
     seo: "SEO ESSENTIALS",
@@ -380,20 +381,25 @@ async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     $("copyStatus").textContent = "✓ Copied successfully!";
-  } catch (e) {
+  } catch (error) {
     const area = document.createElement("textarea");
     area.value = text;
     document.body.appendChild(area);
     area.select();
-    const ok = document.execCommand("copy");
+    const copied = document.execCommand("copy");
     area.remove();
-    $("copyStatus").textContent = ok ? "✓ Copied successfully!" : "Please select and copy the text manually.";
+    $("copyStatus").textContent = copied
+      ? "✓ Copied successfully!"
+      : "Please copy manually.";
   }
 }
 
 function getSectionText(tab) {
   return outputIds[tab].map(id => {
-    const heading = document.querySelector(`#${id}`).closest(".output-block").querySelector("h4").textContent;
+    const heading = document.querySelector("#" + id)
+      .closest(".output-block")
+      .querySelector("h4").textContent;
+
     return heading + "\n\n" + $(id).value;
   }).join("\n\n-------------------\n\n");
 }
@@ -405,27 +411,36 @@ function copyActive() {
 
 function copyEverything() {
   if (!generated) return;
+
   const all = Object.keys(outputIds).map(tab =>
     tab.toUpperCase() + "\n\n" + getSectionText(tab)
   ).join("\n\n========================\n\n");
+
   copyText(all);
 }
 
 function downloadReport() {
   if (!generated) return;
+
   const report = "COPYCRAFT AI - COMPLETE CONTENT REPORT\n\n" +
     Object.keys(outputIds).map(tab =>
       tab.toUpperCase() + "\n\n" + getSectionText(tab)
     ).join("\n\n========================\n\n");
 
-  const blob = new Blob([report], {type: "text/plain;charset=utf-8"});
+  const blob = new Blob([report], {
+    type: "text/plain;charset=utf-8"
+  });
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
+
   a.href = url;
   a.download = "CopyCraft_AI_Content_Report.txt";
+
   document.body.appendChild(a);
   a.click();
   a.remove();
+
   URL.revokeObjectURL(url);
   $("copyStatus").textContent = "✓ Report download started.";
 }
@@ -433,8 +448,10 @@ function downloadReport() {
 function resetAll() {
   $("businessForm").reset();
   generated = false;
+
   $("results").classList.add("hidden");
   $("emptyState").classList.remove("hidden");
+
   $("formStatus").textContent = "Form reset successfully.";
   $("copyStatus").textContent = "";
 }
@@ -456,7 +473,11 @@ document.querySelectorAll(".tab").forEach(btn => {
 
 $("themeBtn").addEventListener("click", () => {
   document.body.classList.toggle("dark");
-  $("themeBtn").textContent = document.body.classList.contains("dark") ? "☀️ Theme" : "🌙 Theme";
+
+  $("themeBtn").textContent =
+    document.body.classList.contains("dark")
+      ? "☀️ Theme"
+      : "🌙 Theme";
 });
 </script>
 </body>
