@@ -245,7 +245,9 @@
 
 <script>
 
-const API_URL = "https://copycraft-ai-api.kanakrai331.workers.dev/";
+// ==========================================
+// COPYCRAFT AI - API FREE CONTENT GENERATOR
+// ==========================================
 
 const $ = id => document.getElementById(id);
 
@@ -258,17 +260,13 @@ const outputIds = {
   social: ["instagramOutput", "facebookOutput", "linkedinOutput", "hashtagsOutput"]
 };
 
-function slugify(text) {
-  return text.toLowerCase().trim()
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
+// Get business information
 function getData() {
   return {
     name: $("business").value.trim(),
     tagline: $("tagline").value.trim(),
     category: $("category").value,
-    services: $("services").value.split(",").map(s => s.trim()).filter(Boolean).join(", "),
+    services: $("services").value.trim(),
     location: $("location").value.trim(),
     audience: $("audience").value.trim(),
     tone: $("tone").value,
@@ -277,88 +275,298 @@ function getData() {
   };
 }
 
-function loadSample() {
-  $("business").value = "Green Harvest Farms";
-  $("tagline").value = "Growing a greener tomorrow";
-  $("category").value = "Agriculture & Farming";
-  $("services").value = "Organic vegetables, Quality seeds, Farm consultation, Sustainable farming";
-  $("location").value = "Bhopal, Madhya Pradesh";
-  $("audience").value = "Farmers, agricultural businesses and health-conscious families";
-  $("tone").value = "Professional and Friendly";
-  $("goal").value = "Increase customer enquiries";
-  $("language").value = "English";
-  $("formStatus").textContent = "Sample business loaded. Click Generate.";
+// Create URL-friendly text
+function slugify(text) {
+  return text.toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
-async function generateAll() {
-  if (!$("businessForm").reportValidity()) return;
+// Select writing style
+function getStyle(data) {
+  const styles = {
+    "Professional and Friendly": {
+      intro: "We are committed to delivering quality and building lasting relationships with our customers.",
+      about: "Our focus is on quality, customer satisfaction and reliable service."
+    },
+    "Elegant and Premium": {
+      intro: "Discover a refined experience designed around quality, excellence and attention to detail.",
+      about: "We believe in delivering an exceptional experience through thoughtful service and quality."
+    },
+    "Simple and Conversational": {
+      intro: "Looking for reliable products and services? We are here to help you.",
+      about: "We believe good service starts with understanding what our customers really need."
+    },
+    "Creative and Engaging": {
+      intro: "Big ideas begin with the right choice. Let's make something wonderful together!",
+      about: "We bring fresh ideas, enthusiasm and a customer-first approach to everything we do."
+    },
+    "Informative and Educational": {
+      intro: "Explore useful solutions, helpful information and services designed around your needs.",
+      about: "Our aim is to help customers make informed decisions through useful information and dependable service."
+    },
+    "Persuasive and Sales-focused": {
+      intro: "Make a smarter choice today with products and services designed to deliver value.",
+      about: "We work to provide valuable solutions that help our customers achieve their goals."
+    }
+  };
+
+  return styles[data.tone] || styles["Professional and Friendly"];
+}
+
+// Generate website content
+function generateWebsite(data) {
+  const style = getStyle(data);
+  const tagline = data.tagline || "Quality, trust and customer satisfaction";
+  const services = data.services
+    .split(/[,;\n]+/)
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  const serviceList = services.map((item, index) =>
+    `${index + 1}. ${item}`
+  ).join("\n");
+
+  const home = `
+${data.name}
+${tagline}
+
+${style.intro}
+
+Welcome to ${data.name}, your destination for ${data.category.toLowerCase()} solutions in ${data.location}.
+
+We offer ${data.services}. Our goal is to serve ${data.audience} with useful products, dependable services and a positive experience.
+
+Discover what we offer and find the right solution for your needs.
+
+Our Goal: ${data.goal}.
+  `.trim();
+
+  const about = `
+About ${data.name}
+
+${data.name} is a ${data.category.toLowerCase()} business based in ${data.location}.
+
+${style.about}
+
+We focus on:
+• Quality products and services
+• Customer satisfaction
+• Reliable support
+• Understanding customer needs
+• Building long-term relationships
+
+Our aim is to make every customer experience valuable and convenient.
+
+${tagline}
+  `.trim();
+
+  const serviceContent = `
+Our Products and Services
+
+At ${data.name}, we offer the following:
+
+${serviceList}
+
+We aim to provide useful solutions for ${data.audience}.
+
+Whether you are exploring our products or looking for professional assistance, we are ready to help you.
+
+Location: ${data.location}
+Business Category: ${data.category}
+  `.trim();
+
+  const cta = `
+Ready to explore ${data.name}?
+
+Discover our ${data.services} and find the right solution for your needs.
+
+Contact us today to learn more about our products and services.
+
+${data.goal} — let's take the next step together!
+  `.trim();
+
+  return { home, about, serviceContent, cta };
+}
+
+// Generate SEO content
+function generateSEO(data) {
+  const keywords = [
+    data.name,
+    data.category,
+    data.services,
+    data.location,
+    data.category + " in " + data.location,
+    data.services + " near me",
+    data.name + " services"
+  ];
+
+  const title = `${data.name} | ${data.category} in ${data.location}`;
+
+  const description =
+    `Discover ${data.name}, offering ${data.services} in ${data.location}. Explore our ${data.category.toLowerCase()} solutions for ${data.audience}.`;
+
+  const local = `
+Local SEO Suggestions for ${data.name}
+
+1. Create or update your Google Business Profile.
+2. Include ${data.location} naturally in website content.
+3. Use relevant keywords such as ${data.category} in ${data.location}.
+4. Add accurate business contact information.
+5. Upload genuine photos of your products and services.
+6. Encourage genuine customer reviews.
+7. Keep your business information consistent across online directories.
+8. Create useful content for ${data.audience}.
+  `.trim();
+
+  return {
+    title: title.substring(0, 60),
+    description: description.substring(0, 160),
+    keywords: [...new Set(keywords)].join(", "),
+    slug: slugify(data.name + "-" + data.location),
+    local
+  };
+}
+
+// Generate social media content
+function generateSocial(data) {
+  const hashtagWords = [
+    data.name,
+    data.category,
+    data.location,
+    "Business",
+    "Quality",
+    "CustomerFirst",
+    "Growth"
+  ];
+
+  const hashtags = hashtagWords
+    .map(word => "#" + word.replace(/[^a-zA-Z0-9]/g, ""))
+    .join(" ");
+
+  const instagram = `
+✨ Discover ${data.name}!
+
+${data.tagline || "Quality and service you can trust."}
+
+We offer ${data.services} in ${data.location}.
+
+Our aim is to provide valuable solutions for ${data.audience}.
+
+Follow us to explore what we offer!
+
+${hashtags}
+  `.trim();
+
+  const facebook = `
+Welcome to ${data.name}!
+
+Are you looking for ${data.category.toLowerCase()} products or services in ${data.location}?
+
+We offer ${data.services} with a focus on quality and customer satisfaction.
+
+Our goal is to help ${data.audience} find useful solutions.
+
+Get in touch with us to learn more!
+
+${hashtags}
+  `.trim();
+
+  const linkedin = `
+Introducing ${data.name}
+
+We are a ${data.category.toLowerCase()} business based in ${data.location}.
+
+Our services include ${data.services}.
+
+We aim to support ${data.audience} by focusing on quality, customer needs and dependable service.
+
+Business Goal: ${data.goal}.
+
+We look forward to building valuable connections and opportunities.
+
+${hashtags}
+  `.trim();
+
+  return { instagram, facebook, linkedin, hashtags };
+}
+
+// Generate all content locally
+function generateAll() {
+  const form = $("businessForm");
+
+  if (!form.reportValidity()) {
+    return;
+  }
+
+  const data = getData();
+
+  if (!data.name || !data.category ||
+      !data.services || !data.location || !data.audience) {
+    $("formStatus").textContent =
+      "Please complete all required business details.";
+    return;
+  }
 
   const button = document.querySelector(".generate-btn");
   const originalText = button.textContent;
 
-  button.disabled = true;
-  button.textContent = "✨ Generating with AI...";
-  $("formStatus").textContent = "Please wait. AI is creating your content...";
-  $("copyStatus").textContent = "";
-
   try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(getData())
-    });
+    button.disabled = true;
+    button.textContent = "✨ Creating Your Content...";
 
-    const raw = await response.text();
-    let result;
+    $("formStatus").textContent = "Creating your content pack...";
 
-    try {
-      result = JSON.parse(raw);
-    } catch {
-      throw new Error("Invalid response from Cloudflare Worker.");
-    }
+    // Website content
+    const website = generateWebsite(data);
 
-    if (!response.ok || result.error) {
-      throw new Error(result.error || "API request failed: " + response.status);
-    }
+    $("homeOutput").value = website.home;
+    $("aboutOutput").value = website.about;
+    $("servicesOutput").value = website.serviceContent;
+    $("ctaOutput").value = website.cta;
 
-    // Fill Website Copy
-    $("homeOutput").value = result.homepage || "";
-    $("aboutOutput").value = result.about || "";
-    $("servicesOutput").value = result.serviceContent || "";
-    $("ctaOutput").value = result.cta || "";
+    // SEO content
+    const seo = generateSEO(data);
 
-    // Fill SEO Essentials
-    $("seoTitle").value = result.seoTitle || "";
-    $("seoDescription").value = result.seoDescription || "";
-    $("seoKeywords").value = result.keywords || "";
-    $("seoSlug").value = result.slug || "";
-    $("seoLocal").value = result.local || "";
+    $("seoTitle").value = seo.title;
+    $("seoDescription").value = seo.description;
+    $("seoKeywords").value = seo.keywords;
+    $("seoSlug").value = seo.slug;
+    $("seoLocal").value = seo.local;
 
-    // Fill Social Media
-    $("instagramOutput").value = result.instagram || "";
-    $("facebookOutput").value = result.facebook || "";
-    $("linkedinOutput").value = result.linkedin || "";
-    $("hashtagsOutput").value = result.hashtags || "";
+    // Social media content
+    const social = generateSocial(data);
+
+    $("instagramOutput").value = social.instagram;
+    $("facebookOutput").value = social.facebook;
+    $("linkedinOutput").value = social.linkedin;
+    $("hashtagsOutput").value = social.hashtags;
 
     generated = true;
 
     $("emptyState").classList.add("hidden");
     $("results").classList.remove("hidden");
 
-    $("formStatus").textContent = "✓ AI-generated content is ready!";
     switchTab("website");
 
+    $("formStatus").textContent =
+      "✓ Your complete content pack is ready!";
+
+    $("copyStatus").textContent = "";
+
   } catch (error) {
-    console.error("CopyCraft AI Error:", error);
-    $("formStatus").textContent = "Generation failed: " + error.message;
+    console.error("CopyCraft Error:", error);
+
+    $("formStatus").textContent =
+      "Something went wrong while generating content.";
   } finally {
     button.disabled = false;
     button.textContent = originalText;
   }
 }
 
+// Switch between content tabs
 function switchTab(tab) {
   activeTab = tab;
 
@@ -366,8 +574,8 @@ function switchTab(tab) {
     $(name + "Panel").classList.toggle("hidden", name !== tab);
   });
 
-  document.querySelectorAll(".tab").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.tab === tab);
+  document.querySelectorAll(".tab").forEach(button => {
+    button.classList.toggle("active", button.dataset.tab === tab);
   });
 
   $("outputLabel").textContent = {
@@ -377,6 +585,7 @@ function switchTab(tab) {
   }[tab];
 }
 
+// Copy text
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -386,29 +595,35 @@ async function copyText(text) {
     area.value = text;
     document.body.appendChild(area);
     area.select();
+
     const copied = document.execCommand("copy");
     area.remove();
+
     $("copyStatus").textContent = copied
       ? "✓ Copied successfully!"
       : "Please copy manually.";
   }
 }
 
+// Get content from a section
 function getSectionText(tab) {
   return outputIds[tab].map(id => {
-    const heading = document.querySelector("#" + id)
-      .closest(".output-block")
+    const element = $(id);
+
+    const heading = element.closest(".output-block")
       .querySelector("h4").textContent;
 
-    return heading + "\n\n" + $(id).value;
+    return heading + "\n\n" + element.value;
   }).join("\n\n-------------------\n\n");
 }
 
+// Copy active section
 function copyActive() {
   if (!generated) return;
   copyText(getSectionText(activeTab));
 }
 
+// Copy all content
 function copyEverything() {
   if (!generated) return;
 
@@ -419,10 +634,12 @@ function copyEverything() {
   copyText(all);
 }
 
+// Download report
 function downloadReport() {
   if (!generated) return;
 
-  const report = "COPYCRAFT AI - COMPLETE CONTENT REPORT\n\n" +
+  const report =
+    "COPYCRAFT AI - COMPLETE CONTENT REPORT\n\n" +
     Object.keys(outputIds).map(tab =>
       tab.toUpperCase() + "\n\n" + getSectionText(tab)
     ).join("\n\n========================\n\n");
@@ -432,21 +649,42 @@ function downloadReport() {
   });
 
   const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
+  const link = document.createElement("a");
 
-  a.href = url;
-  a.download = "CopyCraft_AI_Content_Report.txt";
+  link.href = url;
+  link.download = "CopyCraft_AI_Content_Report.txt";
 
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 
   URL.revokeObjectURL(url);
+
   $("copyStatus").textContent = "✓ Report download started.";
 }
 
+// Load sample business details
+function loadSample() {
+  $("business").value = "Green Harvest Farms";
+  $("tagline").value = "Growing a greener tomorrow";
+  $("category").value = "Agriculture & Farming";
+  $("services").value =
+    "Organic vegetables, Quality seeds, Farm consultation, Sustainable farming";
+  $("location").value = "Bhopal, Madhya Pradesh";
+  $("audience").value =
+    "Farmers, agricultural businesses and health-conscious families";
+  $("tone").value = "Professional and Friendly";
+  $("goal").value = "Increase customer enquiries";
+  $("language").value = "English";
+
+  $("formStatus").textContent =
+    "Sample business loaded. Click Generate.";
+}
+
+// Reset form
 function resetAll() {
   $("businessForm").reset();
+
   generated = false;
 
   $("results").classList.add("hidden");
@@ -456,21 +694,27 @@ function resetAll() {
   $("copyStatus").textContent = "";
 }
 
+// Form submission
 $("businessForm").addEventListener("submit", event => {
   event.preventDefault();
   generateAll();
 });
 
+// Button events
 $("sampleBtn").addEventListener("click", loadSample);
 $("resetBtn").addEventListener("click", resetAll);
 $("copyActiveBtn").addEventListener("click", copyActive);
 $("copyAllBtn").addEventListener("click", copyEverything);
 $("downloadBtn").addEventListener("click", downloadReport);
 
-document.querySelectorAll(".tab").forEach(btn => {
-  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+// Tab events
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    switchTab(button.dataset.tab);
+  });
 });
 
+// Theme button
 $("themeBtn").addEventListener("click", () => {
   document.body.classList.toggle("dark");
 
@@ -479,6 +723,7 @@ $("themeBtn").addEventListener("click", () => {
       ? "☀️ Theme"
       : "🌙 Theme";
 });
+
 </script>
 </body>
 </html>
