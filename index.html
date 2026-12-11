@@ -746,6 +746,64 @@ $("themeBtn").addEventListener("click", () => {
       ? "☀️ Theme"
       : "🌙 Theme";
 });
+  
+// ==========================================
+// FEATURE CARD CLICK ACTIONS
+// ==========================================
+
+document.querySelectorAll(".feature-card").forEach(card => {
+
+  function openFeature() {
+    const feature = card.dataset.feature;
+
+    if (feature === "smart") {
+      $("businessForm").scrollIntoView({ behavior: "smooth" });
+      $("business").focus();
+    }
+
+    else if (feature === "seo") {
+      if (!generated) {
+        $("formStatus").textContent =
+          "Please generate your content first to view SEO suggestions.";
+        $("businessForm").scrollIntoView({ behavior: "smooth" });
+      } else {
+        switchTab("seo");
+        $("results").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    else if (feature === "social") {
+      if (!generated) {
+        $("formStatus").textContent =
+          "Please generate your content first to view social media content.";
+        $("businessForm").scrollIntoView({ behavior: "smooth" });
+      } else {
+        switchTab("social");
+        $("results").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    else if (feature === "export") {
+      if (!generated) {
+        $("formStatus").textContent =
+          "Please generate your content first before downloading.";
+        $("businessForm").scrollIntoView({ behavior: "smooth" });
+      } else {
+        downloadReport();
+      }
+    }
+  }
+
+  card.addEventListener("click", openFeature);
+
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openFeature();
+    }
+  });
+
+});
 
 </script>
 </body>
